@@ -11,7 +11,7 @@ import { AdBanner } from './AdBanner';
 
 type SortMode = 'latest' | 'most-read' | 'quick';
 
-interface BlogArchiveViewProps {
+export interface BlogArchiveViewProps {
   articles?: BlogArticle[];
   activeCategory: BlogCategoryId;
   searchQuery: string;

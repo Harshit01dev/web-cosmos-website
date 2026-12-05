@@ -6,7 +6,7 @@ import {
   type ProjectCaseStudy,
 } from '../data/agencyData';
 
-interface PortfolioViewProps {
+export interface PortfolioViewProps {
   projects?: ProjectCaseStudy[];
   onSelectProject: (project: ProjectCaseStudy) => void;
   onStartProject: () => void;

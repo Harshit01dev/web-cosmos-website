@@ -7,7 +7,7 @@ import {
 } from '../data/blogData';
 import { AdBanner } from './AdBanner';
 
-interface BlogHomeViewProps {
+export interface BlogHomeViewProps {
   articles?: BlogArticle[];
   searchQuery: string;
   onClearSearch: () => void;

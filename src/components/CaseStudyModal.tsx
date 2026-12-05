@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import type { ProjectCaseStudy, ServiceChipName } from '../data/agencyData';
 
-interface CaseStudyModalProps {
+export interface CaseStudyModalProps {
   project: ProjectCaseStudy | null;
   onClose: () => void;
   onStartSimilar: (serviceChip: ServiceChipName) => void;

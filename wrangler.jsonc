@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers Static Assets configuration for pre-rendered site in ./dist
+  "name": "web-cosmos-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "single-page-application"
+  }
+}

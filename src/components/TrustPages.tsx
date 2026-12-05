@@ -10,7 +10,7 @@ import {
 } from '../data/agencyData';
 import { InquirySection } from './InquirySection';
 
-interface TrustPageNavProps {
+export interface TrustPageNavProps {
   onNavigate: (path: string) => void;
 }
 
@@ -186,7 +186,7 @@ export const AboutPage: React.FC<TrustPageNavProps> = ({ onNavigate }) => {
   );
 };
 
-interface ContactPageProps {
+export interface ContactPageProps {
   selectedServices: ServiceChipName[];
   onToggleService: (service: ServiceChipName) => void;
   sourceParam?: string | null;

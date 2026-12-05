@@ -1,23 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
-import { BlogArchiveView } from './components/BlogArchiveView';
-import { BlogHomeView } from './components/BlogHomeView';
-import { BlogPostView } from './components/BlogPostView';
-import { CaseStudyModal } from './components/CaseStudyModal';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { InquirySection } from './components/InquirySection';
-import { PortfolioView } from './components/PortfolioView';
 import { ReviewsSection } from './components/ReviewsSection';
 import { ServicesSection } from './components/ServicesSection';
 import { StudioSection } from './components/StudioSection';
-import {
-  AboutPage,
-  ContactPage,
-  DisclaimerPage,
-  PrivacyPolicyPage,
-  TermsPage,
-} from './components/TrustPages';
 import { WorkSection } from './components/WorkSection';
 import {
   PROJECTS,
@@ -33,7 +21,13 @@ import {
   getSeoMetaForPath,
   parseLocationPath,
   type ActivePage,
+  type ParsedRoute,
 } from './lib/routeSeo';
+import {
+  loadCaseStudyModal,
+  loadRouteViewsForPage,
+  type RouteViewRegistry,
+} from './lib/routeViews';
 import { applyDocumentSeo } from './lib/seo';
 import {
   fetchLiveBlogs,
@@ -51,7 +45,7 @@ function getInitialTheme(): boolean {
   }
 }
 
-function getBrowserPath(): string {
+export function getBrowserPath(): string {
   if (typeof window === 'undefined') return '/';
   if (window.location.hash.startsWith('#/')) {
     return window.location.hash.slice(1);
@@ -61,13 +55,22 @@ function getBrowserPath(): string {
 
 interface AppProps {
   initialPath?: string;
+  initialViews?: RouteViewRegistry;
 }
 
-export function App({ initialPath }: AppProps = {}) {
+export function App({ initialPath, initialViews }: AppProps = {}) {
   const startUrl = initialPath ?? getBrowserPath();
   const initial = parseLocationPath(startUrl);
 
-  const [isDark, setIsDark] = useState<boolean>(getInitialTheme);
+  const [views, setViews] = useState<RouteViewRegistry>(
+    () => initialViews ?? {}
+  );
+  const viewsRef = useRef(views);
+  viewsRef.current = views;
+  const navTokenRef = useRef(0);
+
+  const [isDark, setIsDark] = useState<boolean>(false);
+  const themeInitializedRef = useRef(false);
   const [currentUrl, setCurrentUrl] = useState<string>(startUrl);
   const [activePage, setActivePage] = useState<ActivePage>(initial.page);
   const [archiveCategory, setArchiveCategory] = useState<BlogCategoryId>(
@@ -134,16 +137,30 @@ export function App({ initialPath }: AppProps = {}) {
     };
   }, []);
 
+  const openProjectModal = useCallback(async (project: ProjectCaseStudy) => {
+    if (!viewsRef.current.CaseStudyModal) {
+      const loaded = await loadCaseStudyModal();
+      setViews((prev) => ({ ...prev, ...loaded }));
+    }
+    setActiveProject(project);
+  }, []);
+
   useEffect(() => {
     if (!pendingWorkSlug) return;
     const match = portfolioProjects.find((p) => p.slug === pendingWorkSlug);
     if (match) {
-      setActiveProject(match);
       setPendingWorkSlug(null);
+      void openProjectModal(match);
     }
-  }, [pendingWorkSlug, portfolioProjects]);
+  }, [pendingWorkSlug, portfolioProjects, openProjectModal]);
 
   useEffect(() => {
+    setIsDark(getInitialTheme());
+    themeInitializedRef.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!themeInitializedRef.current) return;
     document.documentElement.classList.toggle('dark', isDark);
     try {
       localStorage.setItem('webcosmos-theme', isDark ? 'dark' : 'light');
@@ -157,29 +174,7 @@ export function App({ initialPath }: AppProps = {}) {
     applyDocumentSeo(getSeoMetaForPath(currentUrl, blogArticles));
   }, [currentUrl, blogArticles]);
 
-  useEffect(() => {
-    const onPopState = () => {
-      const nextUrl = getBrowserPath();
-      const parsed = parseLocationPath(nextUrl);
-      setCurrentUrl(nextUrl);
-      setActivePage(parsed.page);
-      setSourceParam(parsed.sourceParam);
-      setPendingWorkSlug(parsed.workSlug ?? null);
-      if (parsed.page === 'blog-category') {
-        setArchiveCategory(parsed.category);
-      } else if (parsed.page === 'blog-post') {
-        setActiveArticleSlug(parsed.articleSlug);
-      }
-      if (parsed.page !== 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  const navigateToPath = useCallback((nextUrl: string, scrollSectionId?: string) => {
-    const parsed = parseLocationPath(nextUrl);
+  const applyParsedRouteState = useCallback((nextUrl: string, parsed: ParsedRoute) => {
     setCurrentUrl(nextUrl);
     setActivePage(parsed.page);
     setSourceParam(parsed.sourceParam);
@@ -189,22 +184,66 @@ export function App({ initialPath }: AppProps = {}) {
     } else if (parsed.page === 'blog-post') {
       setActiveArticleSlug(parsed.articleSlug);
     }
-
-    if (typeof window !== 'undefined') {
-      const fullTarget = scrollSectionId ? `${nextUrl}#${scrollSectionId}` : nextUrl;
-      window.history.pushState(null, '', fullTarget);
-      requestAnimationFrame(() => {
-        if (scrollSectionId && scrollSectionId !== 'top') {
-          const el = document.getElementById(scrollSectionId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
-          }
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
   }, []);
+
+  const activateRoute = useCallback(
+    async (
+      nextUrl: string,
+      options?: { pushHistory?: boolean; scrollSectionId?: string }
+    ) => {
+      const token = ++navTokenRef.current;
+      const parsed = parseLocationPath(nextUrl);
+
+      const loaded = await loadRouteViewsForPage(
+        parsed.page,
+        Boolean(parsed.workSlug)
+      );
+      if (token !== navTokenRef.current) return;
+
+      if (Object.keys(loaded).length > 0) {
+        setViews((prev) => ({ ...prev, ...loaded }));
+      }
+      applyParsedRouteState(nextUrl, parsed);
+
+      if (typeof window !== 'undefined') {
+        if (options?.pushHistory) {
+          const fullTarget = options.scrollSectionId
+            ? `${nextUrl}#${options.scrollSectionId}`
+            : nextUrl;
+          window.history.pushState(null, '', fullTarget);
+        }
+        requestAnimationFrame(() => {
+          const sectionId = options?.scrollSectionId;
+          if (sectionId && sectionId !== 'top') {
+            const el = document.getElementById(sectionId);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+          }
+          if (options?.pushHistory || parsed.page !== 'home') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+    },
+    [applyParsedRouteState]
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      void activateRoute(getBrowserPath());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [activateRoute]);
+
+  const navigateToPath = useCallback(
+    (nextUrl: string, scrollSectionId?: string) => {
+      void activateRoute(nextUrl, { pushHistory: true, scrollSectionId });
+    },
+    [activateRoute]
+  );
 
   const navigateToHomeSection = useCallback(
     (sectionId?: string) => {
@@ -264,6 +303,19 @@ export function App({ initialPath }: AppProps = {}) {
   const activeArticle =
     blogArticles.find((a) => a.slug === activeArticleSlug) ?? blogArticles[0];
 
+  const {
+    PortfolioView,
+    CaseStudyModal,
+    BlogHomeView,
+    BlogArchiveView,
+    BlogPostView,
+    AboutPage,
+    ContactPage,
+    PrivacyPolicyPage,
+    TermsPage,
+    DisclaimerPage,
+  } = views;
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header
@@ -291,7 +343,7 @@ export function App({ initialPath }: AppProps = {}) {
             <HeroSection onExploreWork={() => navigateToHomeSection('work')} />
             <WorkSection
               projects={portfolioProjects}
-              onSelectProject={(proj) => setActiveProject(proj)}
+              onSelectProject={(proj) => void openProjectModal(proj)}
               onViewAllPortfolio={navigateToPortfolio}
               onStartSimilarProject={() => navigateToHomeSection('inquiry')}
             />
@@ -306,15 +358,15 @@ export function App({ initialPath }: AppProps = {}) {
           </>
         )}
 
-        {activePage === 'portfolio' && (
+        {activePage === 'portfolio' && PortfolioView && (
           <PortfolioView
             projects={portfolioProjects}
-            onSelectProject={(proj) => setActiveProject(proj)}
+            onSelectProject={(proj) => void openProjectModal(proj)}
             onStartProject={() => navigateToHomeSection('inquiry')}
           />
         )}
 
-        {activePage === 'blog' && (
+        {activePage === 'blog' && BlogHomeView && (
           <BlogHomeView
             articles={blogArticles}
             searchQuery={blogSearchQuery}
@@ -324,7 +376,7 @@ export function App({ initialPath }: AppProps = {}) {
           />
         )}
 
-        {activePage === 'blog-category' && (
+        {activePage === 'blog-category' && BlogArchiveView && (
           <BlogArchiveView
             articles={blogArticles}
             activeCategory={archiveCategory}
@@ -338,7 +390,7 @@ export function App({ initialPath }: AppProps = {}) {
           />
         )}
 
-        {activePage === 'blog-post' && activeArticle && (
+        {activePage === 'blog-post' && activeArticle && BlogPostView && (
           <BlogPostView
             article={activeArticle}
             articles={blogArticles}
@@ -351,11 +403,11 @@ export function App({ initialPath }: AppProps = {}) {
           />
         )}
 
-        {activePage === 'about' && (
+        {activePage === 'about' && AboutPage && (
           <AboutPage onNavigate={(path) => navigateToPath(path)} />
         )}
 
-        {activePage === 'contact' && (
+        {activePage === 'contact' && ContactPage && (
           <ContactPage
             selectedServices={selectedServices}
             onToggleService={handleToggleService}
@@ -364,15 +416,15 @@ export function App({ initialPath }: AppProps = {}) {
           />
         )}
 
-        {activePage === 'privacy-policy' && (
+        {activePage === 'privacy-policy' && PrivacyPolicyPage && (
           <PrivacyPolicyPage onNavigate={(path) => navigateToPath(path)} />
         )}
 
-        {activePage === 'terms' && (
+        {activePage === 'terms' && TermsPage && (
           <TermsPage onNavigate={(path) => navigateToPath(path)} />
         )}
 
-        {activePage === 'disclaimer' && (
+        {activePage === 'disclaimer' && DisclaimerPage && (
           <DisclaimerPage onNavigate={(path) => navigateToPath(path)} />
         )}
       </main>
@@ -384,11 +436,13 @@ export function App({ initialPath }: AppProps = {}) {
         onNavigatePath={(path) => navigateToPath(path)}
       />
 
-      <CaseStudyModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-        onStartSimilar={handleIncludeServiceInInquiry}
-      />
+      {CaseStudyModal && (
+        <CaseStudyModal
+          project={activeProject}
+          onClose={() => setActiveProject(null)}
+          onStartSimilar={handleIncludeServiceInInquiry}
+        />
+      )}
     </div>
   );
 }

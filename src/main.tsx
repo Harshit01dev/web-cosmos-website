@@ -1,17 +1,38 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
-import { App } from './App';
+import { App, getBrowserPath } from './App';
+import { parseLocationPath } from './lib/routeSeo';
+import { loadRouteViewsForPage } from './lib/routeViews';
 
-const rootEl = document.getElementById('root')!;
-const app = (
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+async function bootstrap() {
+  const startUrl = getBrowserPath();
+  const parsed = parseLocationPath(startUrl);
+  const initialViews = await loadRouteViewsForPage(
+    parsed.page,
+    Boolean(parsed.workSlug)
+  );
 
-if (rootEl.hasChildNodes()) {
-  hydrateRoot(rootEl, app);
-} else {
-  createRoot(rootEl).render(app);
+  const rootEl = document.getElementById('root')!;
+  const ssrRoute = rootEl.getAttribute('data-ssr-route');
+  const rawPath = startUrl.split('?')[0] || '/';
+  const normalizedPath =
+    rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath || '/';
+  const shouldHydrate =
+    rootEl.hasChildNodes() &&
+    (ssrRoute === null || ssrRoute === normalizedPath);
+
+  const app = (
+    <StrictMode>
+      <App initialViews={initialViews} />
+    </StrictMode>
+  );
+
+  if (shouldHydrate) {
+    hydrateRoot(rootEl, app);
+  } else {
+    createRoot(rootEl).render(app);
+  }
 }
+
+void bootstrap();

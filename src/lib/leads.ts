@@ -1,6 +1,3 @@
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { db } from './firebase';
-
 export type LeadSource = 'webcosmos.co.in' | 'blog';
 
 export interface LeadSubmissionInput {
@@ -82,6 +79,13 @@ export async function submitLead(
     throw new Error(validationError);
   }
 
+  const [{ getFirestoreDb }, { addDoc, collection, serverTimestamp }] =
+    await Promise.all([
+      import('./firebase'),
+      import('firebase/firestore/lite'),
+    ]);
+
+  const db = await getFirestoreDb();
   if (!db) {
     throw new Error(
       'Inquiry service is not configured yet. Please email contact@webcosmos.co.in directly.'

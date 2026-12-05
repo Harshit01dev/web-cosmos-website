@@ -68,13 +68,42 @@ function readMarkdownMetaMap() {
   return map;
 }
 
+function resolveServerEntryPath() {
+  const directCandidates = [
+    path.join(SSR_DIR, 'entry-server.js'),
+    path.join(SSR_DIR, 'entry-server.mjs'),
+  ];
+  for (const candidate of directCandidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+
+  // Fallback: inspect dist-ssr and dist-ssr/assets for hashed Vite SSR output (e.g. entry-server-<hash>.js)
+  const searchDirs = [SSR_DIR, path.join(SSR_DIR, 'assets')];
+  for (const dir of searchDirs) {
+    if (!fs.existsSync(dir)) continue;
+    const match = fs
+      .readdirSync(dir)
+      .sort()
+      .find((file) => /^entry-server(?:-[^.]+)?\.(?:m?js)$/.test(file));
+    if (match) {
+      return path.join(dir, match);
+    }
+  }
+
+  throw new Error(
+    `Could not locate SSR entry module inside ${SSR_DIR}. Expected entry-server.js or assets/entry-server-*.js.`
+  );
+}
+
 async function main() {
   const templatePath = path.join(DIST_DIR, 'index.html');
   const template = fs.readFileSync(templatePath, 'utf8');
 
-  const serverEntry = await import(
-    pathToFileURL(path.join(SSR_DIR, 'entry-server.js')).href
-  );
+  const serverEntryPath = resolveServerEntryPath();
+  console.log(`Using SSR entry: ${path.relative(ROOT_DIR, serverEntryPath)}`);
+  const serverEntry = await import(pathToFileURL(serverEntryPath).href);
 
   const routes = serverEntry.getAllStaticRoutes();
   const markdownMeta = readMarkdownMetaMap();
@@ -91,7 +120,10 @@ async function main() {
         `<meta name="description" content="${escapeHtml(seo.description)}" />`
       )
       .replace('</head>', `    ${seoTags}\n  </head>`)
-      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+      .replace(
+        '<div id="root"></div>',
+        `<div id="root" data-ssr-route="${escapeHtml(route)}">${appHtml}</div>`
+      );
 
     const cleanRoute = route.replace(/^\//, '');
     const outPath =

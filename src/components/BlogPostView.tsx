@@ -10,7 +10,7 @@ import {
 import { submitLead } from '../lib/leads';
 import { AdBanner } from './AdBanner';
 
-interface BlogPostViewProps {
+export interface BlogPostViewProps {
   article: BlogArticle;
   articles?: BlogArticle[];
   onProgressChange: (pct: number) => void;
