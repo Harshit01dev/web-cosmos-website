@@ -1,0 +1,144 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Project: web-cosmos-portal
+    // Database: (default) [STANDARD edition]
+    //
+    // Collection: leads
+    // Document ID: {leadId}
+    // Fields:
+    //   - name: string (required, 1..150 chars, non-empty after trim) - Lead full name
+    //   - phone: string (required, 7..40 chars, >= 7 chars after trim) - Phone or WhatsApp number
+    //   - service: string (required, 1..200 chars, non-empty after trim) - Requested service(s)
+    //   - status: string (required, must equal 'open' on create) - Lead triage status
+    //   - assignedTo: null (required, must equal null on create) - Assigned portal user
+    //   - createdAt: timestamp (required, must equal request.time on create) - Server creation timestamp
+    //   - email: string (optional, 0..160 chars) - Work/contact email address
+    //   - company: string (optional, 0..150 chars) - Company or startup name
+    //   - budget: string (optional, 0..100 chars) - Estimated project budget
+    //   - message: string (optional, 0..3000 chars) - Project goals, timeline, or notes
+    //   - source: string (optional, must be 'webcosmos.co.in' or 'blog' if present) - Submission origin
+    //
+    // Access Patterns:
+    //   - /leads/{leadId} create: Public (website inquiry and blog callback forms),
+    //     gated by strict allowlist, required fields, type checks, length bounds,
+    //     initial workflow state ('open', null assignee), and server timestamp.
+    //   - /leads/{leadId} read, update, delete: Authenticated portal users only
+    //     (request.auth != null).
+    //   - All other paths and subcollections: Denied by default.
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate required string length and ensure value is not solely whitespace
+    function validNonEmptyString(field, minLen, maxLen, minTrimmedLen) {
+      return (field in request.resource.data) &&
+             request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen &&
+             request.resource.data[field].trim().size() >= minTrimmedLen;
+    }
+
+    // Validate optional string (if present, must be string and within length)
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+             (request.resource.data[field] is string &&
+              request.resource.data[field].size() >= minLen &&
+              request.resource.data[field].size() <= maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate incoming public lead submission on create
+    function isValidLeadCreate(data) {
+      let allowedFields = [
+        'name',
+        'phone',
+        'email',
+        'company',
+        'service',
+        'budget',
+        'message',
+        'source',
+        'status',
+        'assignedTo',
+        'createdAt'
+      ];
+      let requiredFields = [
+        'name',
+        'phone',
+        'service',
+        'status',
+        'assignedTo',
+        'createdAt'
+      ];
+      let allowedSources = ['webcosmos.co.in', 'blog'];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(requiredFields) &&
+             // Required lead contact and requested service fields
+             validNonEmptyString('name', 1, 150, 1) &&
+             validNonEmptyString('phone', 7, 40, 7) &&
+             validNonEmptyString('service', 1, 200, 1) &&
+             // Locked initial triage state and server timestamp
+             data.status is string &&
+             data.status == 'open' &&
+             data.assignedTo == null &&
+             data.createdAt is timestamp &&
+             data.createdAt == request.time &&
+             // Optional fields validated strictly when present
+             isValidOptionalString('email', 0, 160) &&
+             isValidOptionalString('company', 0, 150) &&
+             isValidOptionalString('budget', 0, 100) &&
+             isValidOptionalString('message', 0, 3000) &&
+             (!('source' in data) ||
+              (data.source is string && data.source in allowedSources));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /leads/{leadId} {
+      // Allow public lead creation gated strictly by schema and value validation
+      allow create: if isValidLeadCreate(request.resource.data);
+
+      // Allow authenticated portal users to read, update, and delete leads
+      allow read, update, delete: if isAuthenticated();
+    }
+
+    // ===============================================================
+    // Explicit Default Deny
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

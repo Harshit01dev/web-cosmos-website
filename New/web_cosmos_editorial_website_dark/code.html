@@ -1,0 +1,979 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Cosmos — Editorial Digital Agency</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-sky': '#6AC8F5',
+        'brand-cerulean': '#1E75B8',
+        'light-primary': '#005C96',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E75B8',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#48607B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C6DFFF',
+        'light-on-secondary-container': '#4A637E',
+        'light-tertiary': '#834B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A66000',
+        'light-on-tertiary-container': '#FFF5EF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#191C20',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D8DAE0',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FA',
+        'light-surface-container': '#ECEEF4',
+        'light-surface-container-high': '#E6E8EE',
+        'light-surface-container-highest': '#E0E2E8',
+        'light-on-surface': '#191C20',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404750',
+        'light-outline': '#717881',
+        'light-outline-variant': '#C0C7D2',
+        'light-inverse-surface': '#2D3135',
+        'light-inverse-on-surface': '#EFF1F7',
+        'light-inverse-primary': '#9BCAFF',
+        'dark-primary': '#9BCAFF',
+        'dark-on-primary': '#003256',
+        'dark-primary-container': '#1E75B8',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#AFC9E8',
+        'dark-on-secondary': '#18324B',
+        'dark-secondary-container': '#304963',
+        'dark-on-secondary-container': '#9EB7D6',
+        'dark-tertiary': '#FFB872',
+        'dark-on-tertiary': '#4A2800',
+        'dark-tertiary-container': '#A66000',
+        'dark-on-tertiary-container': '#FFF5EF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101418',
+        'dark-on-background': '#E0E2E8',
+        'dark-surface': '#101418',
+        'dark-surface-dim': '#101418',
+        'dark-surface-bright': '#36393E',
+        'dark-surface-container-lowest': '#0B0E13',
+        'dark-surface-container-low': '#191C20',
+        'dark-surface-container': '#1D2024',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E0E2E8',
+        'dark-surface-variant': '#404750',
+        'dark-on-surface-variant': '#C0C7D2',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404750',
+        'dark-inverse-surface': '#E0E2E8',
+        'dark-inverse-on-surface': '#2D3135',
+        'dark-inverse-primary': '#0062A0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-expand': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..700&amp;family=Instrument+Sans:wght@400..700&amp;family=Spline+Sans+Mono:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-hero-in { animation: fadeSlideUp 550ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-hero-in-delay-1 { animation: fadeSlideUp 550ms cubic-bezier(0.2, 0, 0, 1) 100ms both; }
+    .animate-hero-in-delay-2 { animation: fadeSlideUp 550ms cubic-bezier(0.2, 0, 0, 1) 200ms both; }
+    .animate-float-slow { animation: floatSlow 5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-in, .animate-hero-in-delay-1, .animate-hero-in-delay-2, .animate-float-slow { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimalist Editorial Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS0r1TME3c7Bk2wakNTJ9v8UA8Jm2GRlLQ51gTLG687jRD6uF6_XrMRn7tcJihKVc-sDUFiVt0qo4iMWWgwItW5w47TjXcQ2cBZBc0fzjPwRCKT28TmbD8ktYICxu0IPaclQHZucWE8XgyNFQxz6lr7ddGJPcdAUmiEioClJfRIM4EoySQ9UJrKYRU56AOjWoKpdWaLAyJwcGQAsKXvA59J4zCBCzks4zSlg5sf4TgnYjsF7DmUjQpmJk" alt="Web Cosmos logo" class="w-9 h-9 md:w-10 md:h-10 object-contain shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none whitespace-nowrap" data-design-text-token="title-lg">Web Cosmos</span>
+            <span class="hidden sm:block font-mono text-label-md text-light-primary dark:text-dark-primary whitespace-nowrap" data-design-text-token="label-md">Connect, Create, Thrive</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#work" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">Work</a>
+          <a href="#services" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">Capabilities</a>
+          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">Studio</a>
+          <a href="#reviews" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">Reviews</a>
+          <a href="https://blog.webcosmos.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span>Blog</span>
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+          </a>
+          <a href="#inquiry" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Light / Dark Mode Toggle -->
+          <button type="button" id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] dark:hidden" aria-hidden="true">dark_mode</span>
+            <span class="material-symbols-outlined text-[20px] hidden dark:inline-block" aria-hidden="true">light_mode</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 transition-[background-color,transform] duration-state-change ease-state-change whitespace-nowrap">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Start a Project</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Bold Editorial Hero + Dual Showreels (Landscape & Portrait) -->
+      <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin pt-section-sm pb-section-sm md:pt-section-lg md:pb-section-lg">
+          <div class="flex flex-col gap-gutter-lg mb-section-sm">
+            <div class="animate-hero-in flex flex-wrap items-center justify-between gap-gutter-md">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">FULL SERVICE DIGITAL AGENCY</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">5+ YEARS EXPERIENCE • 48+ LAUNCHES • 4.9 GOOGLE RATING</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="animate-hero-in font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance max-w-4xl">
+              We craft bold brands, digital products &amp; growth engines.
+            </h1>
+
+            <div class="animate-hero-in-delay-1 grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-end">
+              <p class="md:col-span-7 font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Connect, Create, Thrive. Web Cosmos unites branding, website and app development, digital marketing, and video editing for founders who refuse to blend in.
+              </p>
+              <div class="md:col-span-5 flex flex-wrap md:justify-end items-center gap-gutter-md">
+                <a href="#work" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 transition-[background-color,transform] duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Selected Work</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adaptive Showreel: Landscape (16:9) on Desktop/Tablet, Portrait (3:4) on Mobile -->
+          <div class="animate-hero-in-delay-2">
+            <!-- Landscape Showreel (md and up) -->
+            <div class="hidden md:flex rounded-lg bg-dark-surface text-dark-on-surface p-gutter-md border border-dark-outline-variant flex-col justify-between">
+              <div class="aspect-[16/9] w-full overflow-hidden rounded bg-dark-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZk4nQyaoG90YxPW90rX0eBnAGM_he5uCMHb6yHFOpk7pSIb9106cxLNmS2GjY8EIgjkLMWAMO88Qo1e5p5G9qhO_qqfyLxpsjJzQnrRIOS0fo5H3x1_pPyZYa05O2kl6x9D0Oc5sn07kZ1S3E5HiLqpd9fU5aOLA9USV6nPAPkdDJR8OtfJM7Cf-sitKUrXOXTGTKIEftS32ozqGWpHWV4Bj9rXXEnc9pBWayG5AA3RIWdaKQXstTDZ-vSpWyNg" alt="Web Cosmos landscape showreel featuring web and brand design" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-gutter-md px-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <span class="font-mono text-mono-md text-dark-primary" data-design-text-token="mono-md">AGENCY SHOWREEL • 16:9</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Branding, Web Engineering &amp; Motion</span>
+                </div>
+                <span class="animate-float-slow inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">play_circle</span>
+                  <span>3.2x Avg. Conversion Lift</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Portrait Showreel (mobile) -->
+            <div class="flex md:hidden rounded-lg bg-dark-surface text-dark-on-surface p-gutter-sm border border-dark-outline-variant flex-col justify-between">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded bg-dark-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3e5SCzKUBWmQNxD-4RTViuv4spn7Bwi_nzRsdjb-BuyPVYnWOIVUWlfN8V2UwOuGGlKze8KKg4qzyIA0qde7ghkSrIS0N0QoHyuXWdDyfcaXgOjJJFEYAdu3hI-GfAUnHvcH84nPQFljYwsCYdK1ZKGt0WAlXo58qbqZq61-pPhWMgdnWHE1J13KZuy7TWDC8jrXDqY9fa5YmQWmiqk4FrTkNHf6L7ShL3ludbesAdaU4Taqqg0P4SyvwYg" alt="Web Cosmos portrait showreel featuring mobile apps and vertical video reels" class="w-full h-full object-cover">
+              </div>
+              <div class="pt-gutter-sm px-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-dark-primary" data-design-text-token="mono-md">PORTRAIT REEL • 9:16</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Mobile &amp; Social Video</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client Trust Strip -->
+          <div class="mt-gutter-xl pt-gutter-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">PARTNERING WITH TEAMS AT</span>
+            <div class="flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-md text-light-on-surface dark:text-dark-on-surface">
+              <span class="font-headline text-title-lg tracking-tight" data-design-text-token="title-lg">VeloPay</span>
+              <span class="font-headline text-title-lg tracking-tight" data-design-text-token="title-lg">Northstar Labs</span>
+              <span class="font-headline text-title-lg tracking-tight" data-design-text-token="title-lg">Kinetix AI</span>
+              <span class="font-headline text-title-lg tracking-tight" data-design-text-token="title-lg">Aura Commerce</span>
+              <span class="font-headline text-title-lg tracking-tight" data-design-text-token="title-lg">Meridian Health</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Staggered Asymmetric Case Study Showcase -->
+      <section id="work" class="bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-section-sm md:py-section-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-section-sm">
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">OUR WORK</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-md">Selected launches &amp; brand transformations.</h2>
+            </div>
+            <a href="#inquiry" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline self-start md:self-auto">
+              <span data-design-text-token="label-lg">Start a Similar Project</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-section-sm items-start">
+            <div class="flex flex-col gap-section-sm">
+              <a href="#inquiry" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-md">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3EVcq2lHn7TmovX_q9FFPTbqcTHS5OZtnJFL8921KnKf8BhwGuhxq3f1qJFL30yHE5qAOza5NAE3zYAr1msrrB-cWqF-RjnR_YOxC42NerVzvQ87cG_KsTcGvydIn7qpRgwWz1hM7VGW1qB5IB89zjJYyq4YYa5Yn7P5VwX3j4g_LJ02oWuIR74YtmfdsYx71h6wsvXaBUJW3kD5Ww1kxh36Ua2VjdQUqo4hwAhrwo0JV7YZaPtw_9lmMcQ" alt="VeloPay Treasury web and mobile platform" class="w-full h-full object-cover transition-transform duration-panel-expand ease-panel-expand group-hover:scale-[1.03]">
+                </div>
+                <div class="flex items-start justify-between gap-gutter-md pt-gutter-xs">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">WEBSITE &amp; APP DEV • +64% DEMO BOOKINGS</span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="headline-md">VeloPay Treasury</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Re-architected the marketing site and treasury onboarding flow ahead of their Series A announcement.
+                    </p>
+                  </div>
+                  <span class="w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant group-hover:border-light-primary dark:group-hover:border-dark-primary group-hover:bg-light-primary dark:group-hover:bg-dark-primary group-hover:text-light-on-primary dark:group-hover:text-dark-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+                  </span>
+                </div>
+              </a>
+
+              <a href="#inquiry" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-md">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrPe24XB041FELKsa0r2g5nIXpjxjVAQk77VAkL0IkaNH6xc3sF7nkGBmx0lnknIZ5ZT-W5Me9JrFCg70RzuMPFeuURhX5gk7iHVD6on1DtterFWNDj6hHtl0B88QNXMYvsNgy2qVMgAkLKZ0KBEMt9A-obsL5XWxXNcLP0iAAWVojiFqhoh35JsYSwirpQQh44zYAkupT_WoW5F4CfRjMsUf9A19X0oEQljwgAJD6FmMbb1dh9CafytoK4u25CQ" alt="Aura Commerce performance marketing dashboard" class="w-full h-full object-cover transition-transform duration-panel-expand ease-panel-expand group-hover:scale-[1.03]">
+                </div>
+                <div class="flex items-start justify-between gap-gutter-md pt-gutter-xs">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">DIGITAL MARKETING • 3.4X PAID ROAS</span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="headline-md">Aura Commerce</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Full-funnel search, paid social, and landing page experimentation scaling quarterly revenue past $4.2M.
+                    </p>
+                  </div>
+                  <span class="w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant group-hover:border-light-primary dark:group-hover:border-dark-primary group-hover:bg-light-primary dark:group-hover:bg-dark-primary group-hover:text-light-on-primary dark:group-hover:text-dark-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <div class="flex flex-col gap-section-sm md:mt-16">
+              <a href="#inquiry" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-md">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNJXN2HTQiClBsruxbIDPF73BID0I5tIq3KqzduU7XpqSEEUsF0y6kMgd4GXXvtQnb7ks3MmMlidEdHah20ik782GmSj7FLPWb1AC_RfR2YN8wLOy2hUn1X5hqfPsiLpIABp89T3sUuZRXwAJsiuoSObsPRU0TmiEHyYXPhJT4UYVwUfhsoncyNZ0YtOvEi19cKjiD9CL6Y5YV14ArcAxQE2wKr0OpKFMoL_eUWLkd0Fydf52_pF2kOns" alt="Northstar Labs brand identity and design system" class="w-full h-full object-cover transition-transform duration-panel-expand ease-panel-expand group-hover:scale-[1.03]">
+                </div>
+                <div class="flex items-start justify-between gap-gutter-md pt-gutter-xs">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">BRANDING &amp; DESIGN • ENTERPRISE REBRAND</span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="headline-md">Northstar Labs</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Unified brand identity, component library, and enterprise sales collateral for a B2B cloud infrastructure leader.
+                    </p>
+                  </div>
+                  <span class="w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant group-hover:border-light-primary dark:group-hover:border-dark-primary group-hover:bg-light-primary dark:group-hover:bg-dark-primary group-hover:text-light-on-primary dark:group-hover:text-dark-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+                  </span>
+                </div>
+              </a>
+
+              <a href="#inquiry" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-md">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2P9n_oob2SrE7P9jc7vFdpzS3yIevOxio0I0jnHeLnCSDVTl-MnyeSr89FZv-Az2sYFpe2e7uSwJqxaQnsMQdwLun_CQBW4ZQdA4gFAtOBF-3qLQBpAm0XmuGYdgU-b2uoIwUTrFVpyntZT40m_oHEn97_sF9-4VSxhJ2Py_t6UsJUxZT48pxjVcWubs5a7u7lAGxy6ZtMmtO25rMLI8Sb94flJkJb53NHEYRuXif-i8PrClcWHoOZHXC" alt="Kinetix AI video editing and launch film production" class="w-full h-full object-cover transition-transform duration-panel-expand ease-panel-expand group-hover:scale-[1.03]">
+                </div>
+                <div class="flex items-start justify-between gap-gutter-md pt-gutter-xs">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">CONTENT &amp; VIDEO • 1.8M LAUNCH VIEWS</span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="headline-md">Kinetix AI</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Produced the keynote product film, 12 modular social cutdowns, and interactive UI motion explainers.
+                    </p>
+                  </div>
+                  <span class="w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant group-hover:border-light-primary dark:group-hover:border-dark-primary group-hover:bg-light-primary dark:group-hover:bg-dark-primary group-hover:text-light-on-primary dark:group-hover:text-dark-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Capabilities / Services Index -->
+      <section id="services" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-section-sm">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">OUR EXPERTISE</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-md">Four disciplines, built to work together.</h2>
+            </div>
+            <div class="lg:col-span-7">
+              <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                From initial brand positioning to full-stack engineering, paid acquisition, and launch films—expand any discipline to see deliverables and add it to your brief.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-light-outline-variant dark:border-dark-outline-variant" id="service-accordion">
+            <!-- Service 1 -->
+            <div class="service-row border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change" data-service-name="Branding &amp; Design">
+              <button type="button" aria-expanded="true" class="service-toggle w-full py-gutter-xl flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container px-gutter-sm md:px-gutter-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <div class="flex items-center gap-gutter-lg">
+                  <span class="w-11 h-11 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">palette</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Branding &amp; Design</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Visual identity, design systems, and category-defining product UX.</p>
+                  </div>
+                </div>
+                <span class="service-chevron material-symbols-outlined text-[28px] text-light-primary dark:text-dark-primary transition-transform duration-panel-expand rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="service-panel px-gutter-sm md:px-gutter-md pb-gutter-xl pt-gutter-xs">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+                  <div class="md:col-span-8 flex flex-wrap gap-gutter-sm">
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Brand Strategy &amp; Positioning</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Logo &amp; Visual Identity</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">UI/UX &amp; Design Systems</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Investor Pitch Decks</span>
+                  </div>
+                  <div class="md:col-span-4 flex md:justify-end">
+                    <button type="button" data-select-service="Branding &amp; Design" class="select-service-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                      <span data-design-text-token="label-lg">Include in Inquiry</span>
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-row border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change" data-service-name="Website &amp; App Dev">
+              <button type="button" aria-expanded="false" class="service-toggle w-full py-gutter-xl flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container px-gutter-sm md:px-gutter-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <div class="flex items-center gap-gutter-lg">
+                  <span class="w-11 h-11 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Website &amp; App Development &amp; Design</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">High-converting marketing sites, SaaS web apps, and native mobile products.</p>
+                  </div>
+                </div>
+                <span class="service-chevron material-symbols-outlined text-[28px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-panel-expand shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="service-panel hidden px-gutter-sm md:px-gutter-md pb-gutter-xl pt-gutter-xs">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+                  <div class="md:col-span-8 flex flex-wrap gap-gutter-sm">
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Custom Marketing Websites</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">React &amp; Next.js Web Apps</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">iOS &amp; Android Mobile Apps</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">E-commerce &amp; Headless CMS</span>
+                  </div>
+                  <div class="md:col-span-4 flex md:justify-end">
+                    <button type="button" data-select-service="Website &amp; App Dev" class="select-service-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                      <span data-design-text-token="label-lg">Include in Inquiry</span>
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-row border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change" data-service-name="Digital Marketing">
+              <button type="button" aria-expanded="false" class="service-toggle w-full py-gutter-xl flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container px-gutter-sm md:px-gutter-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <div class="flex items-center gap-gutter-lg">
+                  <span class="w-11 h-11 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Digital Marketing</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Full-funnel acquisition, technical SEO, and measurable pipeline growth.</p>
+                  </div>
+                </div>
+                <span class="service-chevron material-symbols-outlined text-[28px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-panel-expand shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="service-panel hidden px-gutter-sm md:px-gutter-md pb-gutter-xl pt-gutter-xs">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+                  <div class="md:col-span-8 flex flex-wrap gap-gutter-sm">
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Paid Search &amp; Social Ads</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Technical SEO &amp; Organic</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Conversion Rate Optimization</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Lifecycle Email &amp; CRM</span>
+                  </div>
+                  <div class="md:col-span-4 flex md:justify-end">
+                    <button type="button" data-select-service="Digital Marketing" class="select-service-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                      <span data-design-text-token="label-lg">Include in Inquiry</span>
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-row border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change" data-service-name="Content &amp; Video Editing">
+              <button type="button" aria-expanded="false" class="service-toggle w-full py-gutter-xl flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container px-gutter-sm md:px-gutter-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <div class="flex items-center gap-gutter-lg">
+                  <span class="w-11 h-11 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Content &amp; Video Editing</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Launch films, short-form social reels, motion graphics, and editorial copy.</p>
+                  </div>
+                </div>
+                <span class="service-chevron material-symbols-outlined text-[28px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-panel-expand shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="service-panel hidden px-gutter-sm md:px-gutter-md pb-gutter-xl pt-gutter-xs">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+                  <div class="md:col-span-8 flex flex-wrap gap-gutter-sm">
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Product Launch Films</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Short-Form Reels &amp; Ads</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Motion Graphics &amp; UI Demos</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Editorial &amp; UX Copywriting</span>
+                  </div>
+                  <div class="md:col-span-4 flex md:justify-end">
+                    <button type="button" data-select-service="Content &amp; Video Editing" class="select-service-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                      <span data-design-text-token="label-lg">Include in Inquiry</span>
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dark-Contrast Studio Manifesto, Team Photo, Core Values & Why Choose Us -->
+      <section id="about" class="bg-dark-surface dark:bg-dark-surface-container-lowest text-dark-on-surface border-b border-dark-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end mb-section-sm">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-md text-dark-primary" data-design-text-token="mono-md">THE STUDIO</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance" data-design-text-token="display-md">One senior collective. Zero agency bloat.</h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                We built Web Cosmos so startups and enterprise teams never have to stitch together four separate agencies.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-gutter-xl rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-sm">
+            <div class="aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden rounded bg-dark-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-U91e3lbxKL9EaIwp3VxaTZDdXALAybDesVVAIHJ9EVvKxuejGZy_l-8Y4aEo6I81YjPu0QhPfnd1OEc6Pvh4FTUcOp1xsJpbxKqCAc4rJ71uOABz7oKhh8_y3VGGM-OjyQFk_vfO4W2nHU40bq6MAuhWt7AL_HrytNXRfVK7S4MY0a0vX2s-_VKIUnHAkUKFyBtcpkOhz6dYsIngrW3sNOSygzk07gzzND2OlLesVt5DYMBcmkBIox1AhQ" alt="Web Cosmos studio team collaborating around design and engineering work" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <div class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+                <h3 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Our Core Values</h3>
+                <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">verified</span>
+              </div>
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-9 h-9 rounded bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span></span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h4 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Clarity Over Complexity</h4>
+                    <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Every deliverable has a clear owner, timeline, and measurable business goal—no bloated decks or filler.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-9 h-9 rounded bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span></span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h4 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Craft Across Every Touchpoint</h4>
+                    <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Whether it is a 15-second social reel or a full-stack web app, visual polish and performance move together.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-9 h-9 rounded bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span></span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h4 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Outcome Ownership</h4>
+                    <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">We measure our work by pipeline, conversion lift, and launch velocity—not just design files.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+                <h3 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Why Choose Us</h3>
+                <span class="material-symbols-outlined text-[22px] text-dark-primary" aria-hidden="true">bolt</span>
+              </div>
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-9 h-9 rounded bg-dark-surface-container-high text-dark-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span></span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h4 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">All 4 Disciplines Under One Roof</h4>
+                    <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Your brand designer, full-stack engineer, growth marketer, and video editor work in one unified Slack channel.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-9 h-9 rounded bg-dark-surface-container-high text-dark-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span></span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h4 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Senior-Led Sprint Cadence</h4>
+                    <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Weekly live demos, async Loom walkthroughs, and predictable 2-week shipping cycles from day one.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="w-9 h-9 rounded bg-dark-surface-container-high text-dark-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span></span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h4 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Transparent Scope &amp; Reporting</h4>
+                    <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Fixed-scope project milestones or flexible retainers with live attribution and velocity dashboards.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Google My Business Style Client Testimonials -->
+      <section id="reviews" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-section-sm md:py-section-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-section-sm">
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">GOOGLE BUSINESS REVIEWS</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-md">Rated 4.9/5 by founders &amp; marketing leads.</h2>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Web+Cosmos" target="_blank" rel="noopener noreferrer" aria-label="View Web Cosmos on Google Business Profile" class="group bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary rounded-md px-gutter-lg py-gutter-md flex items-center gap-gutter-md self-start md:self-auto transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center font-headline text-title-lg text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="title-lg">G</span>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">4.9</span>
+                  <div class="flex items-center text-light-tertiary dark:text-dark-tertiary" aria-label="4.9 out of 5 stars">
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant group-hover:text-light-primary dark:group-hover:text-dark-primary tabular-nums transition-colors duration-state-change" data-design-text-token="body-sm">Based on 38 verified Google reviews</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center text-light-tertiary dark:text-dark-tertiary" aria-label="5 out of 5 stars">
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">2 weeks ago</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">&#34;Web Cosmos rebuilt our entire brand and Next.js marketing site in five weeks. Inbound demo requests jumped 64% the month we launched.&#34;</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfFT_cNw5QrkV15zxas5ckBEEaMP--TOLutyYMqGnWOSpmHjaCYIuzgV8NXh2N8a5qTqFgrqCS-AhdvBWlwwTK3mohjLMbA0hwvzbzh8FAQFx20gBjYtSSgvE1v-HMvfy0fqCXiDneGhnFMI1e-qQOJ5spyn5yPFu1bvDySfqeXtvdsa4wd199oDFqMPKNXGlfnSShDgjlPO8NsMOsUrfJiO72zgkbuUEDc7EOVQBo40f8jeBRAg" alt="Arjun Rao portrait" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="title-md">Arjun Rao</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Co-founder, VeloPay</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" title="Verified Google Review" aria-hidden="true">verified</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center text-light-tertiary dark:text-dark-tertiary" aria-label="5 out of 5 stars">
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">1 month ago</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">&#34;Rare to find an agency that nails both paid acquisition and high-end video editing. Their launch cutdowns outperformed our internal creative by 3x.&#34;</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4pt-5vREN1MHp3C4tkqjyPorA7mCCt4yRtuQUTEpAN3IE4zzCjEWrdmJcv76TXJKASc4rzEqnAuNGf5MZYP7eRqep6n_YKx6P14657czDW7IgjHeJzXSCXh0gNPRCVf-dpx2eIc43CqPwAEZUL59B_JgIPHHAnxXJYcu9COTyY9mczN9PevtxjrRc6j24TtmuE9UCaCXbOMVJCwut9u0ERSBUUs9d9CvVb7l2DN4unCJsjRH5" alt="Sofia Chen portrait" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="title-md">Sofia Chen</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">VP Growth, Aura Commerce</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" title="Verified Google Review" aria-hidden="true">verified</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center text-light-tertiary dark:text-dark-tertiary" aria-label="5 out of 5 stars">
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">2 months ago</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">&#34;Structured, responsive, and zero fluff. They delivered our enterprise design system and sales deck ahead of our Series B roadshow.&#34;</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrADlAu_i-ZV0x7-bEFs-aYtKjYmPlmkO_tp4jDj3yTurXixYsv3sFYDLlmceDTLbm2mFQoGgSJVeh4qrCm-OjmcXGAltwRpjSJo30AL4sjPAOIf_j1ntvlJS19PIebIK0y2l6zbgrQ2wfX_3kQtQEC5SIzhBmeHfz-1I7RGWl7ufrSmnqkELuQg-LCWpOKc_XNjOyrRz_ROynMT5HvrXO5c2CF5y8FhBuEwM5iXmYd5DxRcNr0zyg" alt="David Kim portrait" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="title-md">David Kim</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Head of Brand, Northstar Labs</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" title="Verified Google Review" aria-hidden="true">verified</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Inquiry Form & Direct Contact -->
+      <section id="inquiry" class="bg-light-surface dark:bg-dark-surface transition-colors duration-state-change">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">LET&#39;S TALK</span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-md">Ready to launch something remarkable?</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                Share your goals and timeline. A Web Cosmos partner will follow up within one business day with a clear scope.
+              </p>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Direct Email</span>
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">hello@webcosmos.io</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Response SLA</span>
+                    <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Within 24 hours (Mon–Fri)</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs pt-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Follow Web Cosmos</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <a href="#inquiry" aria-label="Web Cosmos on LinkedIn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary font-label text-label-md text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">LinkedIn</span><span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+                    </a>
+                    <a href="#inquiry" aria-label="Web Cosmos on Instagram" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary font-label text-label-md text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">Instagram</span><span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+                    </a>
+                    <a href="#inquiry" aria-label="Web Cosmos on X" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary font-label text-label-md text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">X</span><span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+                    </a>
+                    <a href="#inquiry" aria-label="Web Cosmos on YouTube" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary font-label text-label-md text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">YouTube</span><span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Web+Cosmos" target="_blank" rel="noopener noreferrer" aria-label="Web Cosmos on Google Business Profile" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary font-label text-label-md text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+                      <span data-design-text-token="label-md">Google Business</span><span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl">
+              <form id="inquiry-form" class="flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Services needed (select one or more)</span>
+                  <div class="flex flex-wrap gap-gutter-sm" id="inquiry-service-chips">
+                    <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-service-chip="Branding &amp; Design" aria-pressed="false" class="inquiry-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Branding &amp; Design</span>
+                    </button>
+                    <button type="button" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-service-chip="Website &amp; App Dev" aria-pressed="true" class="inquiry-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container transition-colors duration-state-change">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Website &amp; App Dev</span>
+                    </button>
+                    <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-service-chip="Digital Marketing" aria-pressed="false" class="inquiry-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Digital Marketing</span>
+                    </button>
+                    <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-service-chip="Content &amp; Video Editing" aria-pressed="false" class="inquiry-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Content &amp; Video Editing</span>
+                    </button>
+                    <button type="button" id="other-service-chip" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-service-chip="Other" aria-pressed="false" class="inquiry-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Other</span>
+                    </button>
+                  </div>
+
+                  <div id="other-service-wrapper" class="hidden pt-gutter-sm">
+                    <label class="flex flex-col gap-gutter-xs w-full">
+                      <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Specify other service</span>
+                      <input type="text" id="other-service-input" placeholder="e.g., AI Automation, 3D Motion, Consulting..." class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Full name</span>
+                    <input type="text" required placeholder="Maya Lin" class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                  </label>
+
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Work email</span>
+                    <div class="relative flex items-center">
+                      <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline dark:text-dark-outline absolute left-gutter-md pointer-events-none">mail</span>
+                      <input type="email" required placeholder="maya@company.io" inputmode="email" class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                    </div>
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Company / Startup</span>
+                    <input type="text" placeholder="VeloPay Inc." class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Estimated budget</span>
+                    <select class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change tabular-nums">
+                      <option value="10-25k">$10,000 – $25,000</option>
+                      <option value="25-50k" selected>$25,000 – $50,000</option>
+                      <option value="50-100k">$50,000 – $100,000</option>
+                      <option value="100k+">$100,000+</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Project goals &amp; timeline</span>
+                  <textarea rows="3" required placeholder="Share your target launch date, key deliverables, or links to current products..." class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"></textarea>
+                </label>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+                  <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 transition-[background-color,transform] duration-state-change ease-state-change">
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Send Project Inquiry</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+                  </button>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">NDA available on request.</span>
+                </div>
+
+                <div id="inquiry-confirmation" class="hidden rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container px-gutter-md py-gutter-sm font-body text-body-md flex items-center gap-gutter-sm" role="status">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Inquiry received. A Web Cosmos partner will reply within 24 hours.</span>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Editorial Dark Footer -->
+    <footer class="bg-dark-surface dark:bg-dark-surface-container-lowest text-dark-on-surface border-t border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS0r1TME3c7Bk2wakNTJ9v8UA8Jm2GRlLQ51gTLG687jRD6uF6_XrMRn7tcJihKVc-sDUFiVt0qo4iMWWgwItW5w47TjXcQ2cBZBc0fzjPwRCKT28TmbD8ktYICxu0IPaclQHZucWE8XgyNFQxz6lr7ddGJPcdAUmiEioClJfRIM4EoySQ9UJrKYRU56AOjWoKpdWaLAyJwcGQAsKXvA59J4zCBCzks4zSlg5sf4TgnYjsF7DmUjQpmJk" alt="Web Cosmos logo" class="w-8 h-8 object-contain">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">Web Cosmos</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Connect, Create, Thrive.</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#work" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary" data-design-text-token="label-md">Work</a>
+          <a href="#services" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary" data-design-text-token="label-md">Capabilities</a>
+          <a href="#about" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary" data-design-text-token="label-md">Studio</a>
+          <a href="#reviews" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary" data-design-text-token="label-md">Reviews</a>
+          <a href="https://blog.webcosmos.io" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary" data-design-text-token="label-md">Blog</a>
+          <a href="#inquiry" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-primary" data-design-text-token="label-md">Contact</a>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 Web Cosmos</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Light / Dark Mode Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    try {
+      if (localStorage.getItem('webcosmos-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('webcosmos-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // Expandable Capabilities Accordion
+    document.querySelectorAll('.service-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.service-row');
+        const panel = row.querySelector('.service-panel');
+        const chevron = row.querySelector('.service-chevron');
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+        document.querySelectorAll('.service-row').forEach((other) => {
+          if (other !== row) {
+            other.querySelector('.service-toggle').setAttribute('aria-expanded', 'false');
+            other.querySelector('.service-panel').classList.add('hidden');
+            other.querySelector('.service-chevron').classList.remove('rotate-180', 'text-light-primary', 'dark:text-dark-primary');
+            other.querySelector('.service-chevron').classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          }
+        });
+
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        panel.classList.toggle('hidden', isOpen);
+        chevron.classList.toggle('rotate-180', !isOpen);
+        chevron.classList.toggle('text-light-primary', !isOpen);
+        chevron.classList.toggle('dark:text-dark-primary', !isOpen);
+        chevron.classList.toggle('text-light-on-surface-variant', isOpen);
+        chevron.classList.toggle('dark:text-dark-on-surface-variant', isOpen);
+      });
+    });
+
+    // Helper to style inquiry chips + toggle Other input
+    function setChipSelected(chip, selected) {
+      chip.setAttribute('aria-pressed', String(selected));
+      chip.setAttribute('data-component-id', selected ? 'chip-filter-selected' : 'chip-filter');
+      if (selected) {
+        chip.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-lowest', 'dark:bg-dark-surface', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        chip.classList.add('border-light-primary', 'dark:border-dark-primary', 'bg-light-secondary-container', 'dark:bg-dark-secondary-container', 'text-light-on-secondary-container', 'dark:text-dark-on-secondary-container');
+      } else {
+        chip.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-lowest', 'dark:bg-dark-surface', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        chip.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-secondary-container', 'dark:bg-dark-secondary-container', 'text-light-on-secondary-container', 'dark:text-dark-on-secondary-container');
+      }
+      if (chip.getAttribute('data-service-chip') === 'Other') {
+        document.getElementById('other-service-wrapper').classList.toggle('hidden', !selected);
+      }
+    }
+
+    document.querySelectorAll('.inquiry-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const isPressed = chip.getAttribute('aria-pressed') === 'true';
+        setChipSelected(chip, !isPressed);
+      });
+    });
+
+    document.querySelectorAll('.select-service-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const serviceName = btn.getAttribute('data-select-service');
+        const targetChip = document.querySelector(`.inquiry-chip[data-service-chip="${serviceName}"]`);
+        if (targetChip) setChipSelected(targetChip, true);
+        document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('inquiry-confirmation').classList.remove('hidden');
+    });
+
+    // Smooth anchor scrolling for nav & CTA links
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

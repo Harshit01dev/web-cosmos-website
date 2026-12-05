@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Cosmos — Editorial Blog (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-sky': '#6AC8F5',
+        'brand-cerulean': '#1E75B8',
+        'light-primary': '#005C96',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E75B8',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#48607B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C6DFFF',
+        'light-on-secondary-container': '#4A637E',
+        'light-tertiary': '#834B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A66000',
+        'light-on-tertiary-container': '#FFF5EF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#191C20',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D8DAE0',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FA',
+        'light-surface-container': '#ECEEF4',
+        'light-surface-container-high': '#E6E8EE',
+        'light-surface-container-highest': '#E0E2E8',
+        'light-on-surface': '#191C20',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404750',
+        'light-outline': '#717881',
+        'light-outline-variant': '#C0C7D2',
+        'light-inverse-surface': '#2D3135',
+        'light-inverse-on-surface': '#EFF1F7',
+        'light-inverse-primary': '#9BCAFF',
+        'dark-primary': '#9BCAFF',
+        'dark-on-primary': '#003256',
+        'dark-primary-container': '#1E75B8',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#AFC9E8',
+        'dark-on-secondary': '#18324B',
+        'dark-secondary-container': '#304963',
+        'dark-on-secondary-container': '#9EB7D6',
+        'dark-tertiary': '#FFB872',
+        'dark-on-tertiary': '#4A2800',
+        'dark-tertiary-container': '#A66000',
+        'dark-on-tertiary-container': '#FFF5EF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101418',
+        'dark-on-background': '#E0E2E8',
+        'dark-surface': '#101418',
+        'dark-surface-dim': '#101418',
+        'dark-surface-bright': '#36393E',
+        'dark-surface-container-lowest': '#0B0E13',
+        'dark-surface-container-low': '#191C20',
+        'dark-surface-container': '#1D2024',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E0E2E8',
+        'dark-surface-variant': '#404750',
+        'dark-on-surface-variant': '#C0C7D2',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404750',
+        'dark-inverse-surface': '#E0E2E8',
+        'dark-inverse-on-surface': '#2D3135',
+        'dark-inverse-primary': '#0062A0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-expand': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..700&amp;family=Instrument+Sans:wght@400..700&amp;family=Spline+Sans+Mono:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../web-cosmos-editorial-mobile/WebCosmosEditorialMobile.html" class="flex items-center gap-gutter-xs shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS0r1TME3c7Bk2wakNTJ9v8UA8Jm2GRlLQ51gTLG687jRD6uF6_XrMRn7tcJihKVc-sDUFiVt0qo4iMWWgwItW5w47TjXcQ2cBZBc0fzjPwRCKT28TmbD8ktYICxu0IPaclQHZucWE8XgyNFQxz6lr7ddGJPcdAUmiEioClJfRIM4EoySQ9UJrKYRU56AOjWoKpdWaLAyJwcGQAsKXvA59J4zCBCzks4zSlg5sf4TgnYjsF7DmUjQpmJk" alt="Web Cosmos logo" class="w-8 h-8 object-contain shrink-0">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">Web Cosmos</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" id="search-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Search blog" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          </button>
+
+          <button type="button" id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Toggle theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px] dark:hidden" aria-hidden="true">dark_mode</span>
+            <span class="material-symbols-outlined text-[18px] hidden dark:inline-block" aria-hidden="true">light_mode</span>
+          </button>
+
+          <a href="#newsletter" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary whitespace-nowrap">
+            <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Free Quote</span>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Mobile navigation" class="px-gutter-md py-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-lg">
+        <a href="../web-cosmos-editorial-mobile/WebCosmosEditorialMobile.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Services</a>
+        <a href="../web-cosmos-portfolio-mobile-light/WebCosmosPortfolioMobileLight.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Case Studies</a>
+        <a href="#top" aria-current="page" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Blog</a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Mobile Leaderboard Ad Slot -->
+      <section aria-label="Sponsored advertisement" class="bg-light-surface-container-low dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="px-gutter-md py-gutter-sm">
+          <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-dashed border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">AD • 320×100</span>
+              <span class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">CloudScale Analytics — Free Trial</span>
+            </div>
+            <a href="#newsletter" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-md" data-design-text-token="label-md">Try Free</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Hero: Featured Article + 3 Trending Insights -->
+      <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+          <article class="rounded-md bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+            <div class="aspect-[16/9] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAZk4nQyaoG90YxPW90rX0eBnAGM_he5uCMHb6yHFOpk7pSIb9106cxLNmS2GjY8EIgjkLMWAMO88Qo1e5p5G9qhO_qqfyLxpsjJzQnrRIOS0fo5H3x1_pPyZYa05O2kl6x9D0Oc5sn07kZ1S3E5HiLqpd9fU5aOLA9USV6nPAPkdDJR8OtfJM7Cf-sitKUrXOXTGTKIEftS32ozqGWpHWV4Bj9rXXEnc9pBWayG5AA3RIWdaKQXstTDZ-vSpWyNg" alt="Featured article" class="w-full h-full object-cover"></div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">WEB &amp; APP DEVELOPMENT</span>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance">
+                Re-Architecting a B2B SaaS Stack for +64% Demo Conversions
+              </h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2" data-design-text-token="body-sm">
+                Inside the exact design system tokens, Next.js edge patterns, and messaging shifts that lifted enterprise pipeline.
+              </p>
+              <div class="pt-gutter-xs flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfFT_cNw5QrkV15zxas5ckBEEaMP--TOLutyYMqGnWOSpmHjaCYIuzgV8NXh2N8a5qTqFgrqCS-AhdvBWlwwTK3mohjLMbA0hwvzbzh8FAQFx20gBjYtSSgvE1v-HMvfy0fqCXiDneGhnFMI1e-qQOJ5spyn5yPFu1bvDySfqeXtvdsa4wd199oDFqMPKNXGlfnSShDgjlPO8NsMOsUrfJiO72zgkbuUEDc7EOVQBo40f8jeBRAg" alt="Arjun Rao" class="w-8 h-8 rounded-full object-cover">
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Arjun Rao • 7 min • Dec 1, 2026</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">TRENDING INSIGHTS</span>
+            <a href="#articles" class="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">DIGITAL MARKETING &amp; SEO</span>
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Technical SEO Checklist for Next.js Launches</h2>
+            </a>
+            <a href="#articles" class="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">UI/UX &amp; BRANDING</span>
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Why Hairline Surfaces Outperform Heavy Shadows</h2>
+            </a>
+            <a href="#articles" class="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">VIDEO &amp; CONTENT</span>
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">30-Second Vertical Launch Reels That Drive 3x ROAS</h2>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Filter Pills + Articles + Native Ad -->
+      <section id="articles" class="bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter="all" aria-pressed="true" class="blog-filter-chip px-gutter-sm py-gutter-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md" data-design-text-token="label-md">All Posts</button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="marketing" aria-pressed="false" class="blog-filter-chip px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Marketing &amp; SEO</button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="web-dev" aria-pressed="false" class="blog-filter-chip px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Web &amp; App</button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="branding" aria-pressed="false" class="blog-filter-chip px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">UI/UX &amp; Brand</button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="video" aria-pressed="false" class="blog-filter-chip px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Video</button>
+          </div>
+
+          <article data-category="marketing" class="blog-card rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div class="aspect-[16/10] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBrPe24XB041FELKsa0r2g5nIXpjxjVAQk77VAkL0IkaNH6xc3sF7nkGBmx0lnknIZ5ZT-W5Me9JrFCg70RzuMPFeuURhX5gk7iHVD6on1DtterFWNDj6hHtl0B88QNXMYvsNgy2qVMgAkLKZ0KBEMt9A-obsL5XWxXNcLP0iAAWVojiFqhoh35JsYSwirpQQh44zYAkupT_WoW5F4CfRjMsUf9A19X0oEQljwgAJD6FmMbb1dh9CafytoK4u25CQ" alt="Paid attribution" class="w-full h-full object-cover"></div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">DIGITAL MARKETING &amp; SEO</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Full-Funnel Paid Attribution Without Cookie Guesswork</h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Sofia Chen • 6 min • Nov 28, 2026</span>
+            </div>
+          </article>
+
+          <article data-category="branding" class="blog-card rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div class="aspect-[16/10] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCNJXN2HTQiClBsruxbIDPF73BID0I5tIq3KqzduU7XpqSEEUsF0y6kMgd4GXXvtQnb7ks3MmMlidEdHah20ik782GmSj7FLPWb1AC_RfR2YN8wLOy2hUn1X5hqfPsiLpIABp89T3sUuZRXwAJsiuoSObsPRU0TmiEHyYXPhJT4UYVwUfhsoncyNZ0YtOvEi19cKjiD9CL6Y5YV14ArcAxQE2wKr0OpKFMoL_eUWLkd0Fydf52_pF2kOns" alt="Design system" class="w-full h-full object-cover"></div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">UI/UX &amp; BRANDING</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Building a Multi-Product Design System Before Series B</h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">David Kim • 5 min • Nov 24, 2026</span>
+            </div>
+          </article>
+
+          <!-- Inline Native Ad Slot -->
+          <div aria-label="Native sponsored placement" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">SPONSORED PARTNER</span>
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Deploy high-speed marketing sites globally with EdgeForge</h3>
+            <a href="#newsletter" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-md" data-design-text-token="label-md">Start Free Sandbox</a>
+          </div>
+
+          <article data-category="web-dev" class="blog-card rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div class="aspect-[16/10] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA3EVcq2lHn7TmovX_q9FFPTbqcTHS5OZtnJFL8921KnKf8BhwGuhxq3f1qJFL30yHE5qAOza5NAE3zYAr1msrrB-cWqF-RjnR_YOxC42NerVzvQ87cG_KsTcGvydIn7qpRgwWz1hM7VGW1qB5IB89zjJYyq4YYa5Yn7P5VwX3j4g_LJ02oWuIR74YtmfdsYx71h6wsvXaBUJW3kD5Ww1kxh36Ua2VjdQUqo4hwAhrwo0JV7YZaPtw_9lmMcQ" alt="Fintech UX" class="w-full h-full object-cover"></div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">WEB &amp; APP DEVELOPMENT</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Designing Zero-Friction B2B Onboarding Flows</h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Arjun Rao • 8 min • Nov 19, 2026</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Mobile Newsletter Subscription Banner -->
+      <section id="newsletter" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+        <div class="px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">WEEKLY DISPATCH</span>
+          <h2 class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">Get weekly growth &amp; web insights</h2>
+          <form id="newsletter-form" class="flex flex-col gap-gutter-sm">
+            <input type="email" required placeholder="you@company.io" class="w-full rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm min-h-[44px] text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile 4-Section Footer -->
+    <footer class="bg-dark-surface text-dark-on-surface border-t border-dark-outline-variant">
+      <div class="px-gutter-md py-gutter-xl grid grid-cols-2 gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-md text-dark-primary" data-design-text-token="label-md">SERVICES</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Branding &amp; Design</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Web &amp; App Dev</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-md text-dark-primary" data-design-text-token="label-md">AGENCY</span>
+          <a href="../web-cosmos-portfolio-mobile-light/WebCosmosPortfolioMobileLight.html" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Case Studies</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Web+Cosmos" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Google Business</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-md text-dark-primary" data-design-text-token="label-md">CONNECT</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">hello@webcosmos.io</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-md text-dark-primary" data-design-text-token="label-md">WEB COSMOS</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 Web Cosmos</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    document.querySelectorAll('.blog-filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const cat = chip.getAttribute('data-filter');
+        document.querySelectorAll('.blog-filter-chip').forEach((c) => {
+          const active = c === chip;
+          c.setAttribute('aria-pressed', String(active));
+          c.setAttribute('data-component-id', active ? 'chip-filter-selected' : 'chip-filter');
+          c.classList.toggle('border-light-primary', active);
+          c.classList.toggle('dark:border-dark-primary', active);
+          c.classList.toggle('bg-light-secondary-container', active);
+          c.classList.toggle('dark:bg-dark-secondary-container', active);
+          c.classList.toggle('text-light-on-secondary-container', active);
+          c.classList.toggle('dark:text-dark-on-secondary-container', active);
+          c.classList.toggle('border-light-outline-variant', !active);
+          c.classList.toggle('dark:border-dark-outline-variant', !active);
+          c.classList.toggle('bg-light-surface-container-lowest', !active);
+          c.classList.toggle('dark:bg-dark-surface', !active);
+          c.classList.toggle('text-light-on-surface-variant', !active);
+          c.classList.toggle('dark:text-dark-on-surface-variant', !active);
+        });
+        document.querySelectorAll('.blog-card').forEach((card) => {
+          card.classList.toggle('hidden', !(cat === 'all' || card.getAttribute('data-category') === cat));
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

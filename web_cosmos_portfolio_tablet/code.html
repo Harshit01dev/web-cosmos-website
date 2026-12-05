@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Cosmos — Portfolio (Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-sky': '#6AC8F5',
+        'brand-cerulean': '#1E75B8',
+        'light-primary': '#005C96',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E75B8',
+        'light-on-primary-container': '#F3F7FF',
+        'light-secondary': '#48607B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C6DFFF',
+        'light-on-secondary-container': '#4A637E',
+        'light-tertiary': '#834B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A66000',
+        'light-on-tertiary-container': '#FFF5EF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#191C20',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D8DAE0',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FA',
+        'light-surface-container': '#ECEEF4',
+        'light-surface-container-high': '#E6E8EE',
+        'light-surface-container-highest': '#E0E2E8',
+        'light-on-surface': '#191C20',
+        'light-surface-variant': '#DCE3EE',
+        'light-on-surface-variant': '#404750',
+        'light-outline': '#717881',
+        'light-outline-variant': '#C0C7D2',
+        'light-inverse-surface': '#2D3135',
+        'light-inverse-on-surface': '#EFF1F7',
+        'light-inverse-primary': '#9BCAFF',
+        'dark-primary': '#9BCAFF',
+        'dark-on-primary': '#003256',
+        'dark-primary-container': '#1E75B8',
+        'dark-on-primary-container': '#F3F7FF',
+        'dark-secondary': '#AFC9E8',
+        'dark-on-secondary': '#18324B',
+        'dark-secondary-container': '#304963',
+        'dark-on-secondary-container': '#9EB7D6',
+        'dark-tertiary': '#FFB872',
+        'dark-on-tertiary': '#4A2800',
+        'dark-tertiary-container': '#A66000',
+        'dark-on-tertiary-container': '#FFF5EF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101418',
+        'dark-on-background': '#E0E2E8',
+        'dark-surface': '#101418',
+        'dark-surface-dim': '#101418',
+        'dark-surface-bright': '#36393E',
+        'dark-surface-container-lowest': '#0B0E13',
+        'dark-surface-container-low': '#191C20',
+        'dark-surface-container': '#1D2024',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E0E2E8',
+        'dark-surface-variant': '#404750',
+        'dark-on-surface-variant': '#C0C7D2',
+        'dark-outline': '#8A919B',
+        'dark-outline-variant': '#404750',
+        'dark-inverse-surface': '#E0E2E8',
+        'dark-inverse-on-surface': '#2D3135',
+        'dark-inverse-primary': '#0062A0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-expand': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..700&amp;family=Instrument+Sans:wght@400..700&amp;family=Spline+Sans+Mono:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Tablet Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[768px] mx-auto px-gutter-lg h-18 py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhW8aK5tBIxVcr9I1ppVvZt8V_eTKXiEgAEB8oxzPpf_W6hgt_KP_mhVFwvUcE50QeboRXCNqPsgfKOw3Eh3nXYdSdK-UsFSQSxiD2HmD4ItjPUbV3p5g73bfKZtJmD_N4KYqj3r3gIYPpso_UDltiOrNnqqZ8fL4Tw7yQCIIl3jrenkoJ3QM-PslVPDwxmHgD6DXtMMKcx9w-7fEgbPQdRAOP4ciUAM-wipBu8ihNBtM2FCImw1kpC30" alt="Web Cosmos logo" class="w-9 h-9 object-contain shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-none whitespace-nowrap" data-design-text-token="title-md">Web Cosmos</span>
+            <span class="font-mono text-label-md text-light-primary dark:text-dark-primary whitespace-nowrap" data-design-text-token="label-md">Connect, Create, Thrive</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-md">
+          <a href="#portfolio-grid" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Work</a>
+          <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html#services" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Capabilities</a>
+          <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html#about" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Studio</a>
+          <a href="https://blog.webcosmos.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+            <span>Blog</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px] dark:hidden" aria-hidden="true">dark_mode</span>
+            <span class="material-symbols-outlined text-[20px] hidden dark:inline-block" aria-hidden="true">light_mode</span>
+          </button>
+
+          <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary whitespace-nowrap">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Start a Project</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Portfolio Hero + Filters -->
+      <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-[768px] mx-auto px-gutter-lg py-section-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary" data-design-text-token="mono-md">COMPANY PORTFOLIO • 48+ LAUNCHES</span>
+            <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">5+ YRS</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface dark:text-dark-on-surface text-balance">
+            Work built to connect, create &amp; thrive.
+          </h1>
+
+          <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+            <span data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" class="px-gutter-md py-gutter-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md" data-design-text-token="label-md">All Work</span>
+            <span data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Branding</span>
+            <span data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Web &amp; App</span>
+            <span data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Marketing</span>
+            <span data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Video</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tablet 2-Col Portfolio Grid -->
+      <section id="portfolio-grid" class="bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-[768px] mx-auto px-gutter-lg py-section-sm grid grid-cols-2 gap-gutter-lg items-stretch">
+          <a href="../web-cosmos-project-tablet/WebCosmosProjectTablet.html" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="aspect-[4/3] overflow-hidden rounded"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBk0VpS-ocCOTYIAxFg6fJRhE5NdyFZAV_zN5onVqIi95buf4D-kcJS3ufYKK8EutdtdZq3lo4ByaDDh2wY9CUMTQTd7jjPyN0XFcxIWewc_2uWtREer5QOykGpmFwjH1FUJxW6Df5R_h8LQ2ebHvrUE3ZS-cK2d78qflJuW4J2SXW8-nmUEslzDqAIUaF10kxd3bCEKEOFiMCmFHuW8LS-jC9uBmL333Rke54GSc8Zurzm-6raRSYuV8cQig" alt="VeloPay Treasury" class="w-full h-full object-cover"></div>
+            <span class="font-mono text-label-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-md">WEB &amp; APP • +64% DEMOS</span>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">VeloPay Treasury</h2>
+          </a>
+
+          <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html#inquiry" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="aspect-[4/3] overflow-hidden rounded"><img src="https://lh3.googleusercontent.com/aida/ALJJyrD0pfozBd0hlz7xND899JGpeb-CkBsje6MVjlLOces3fZV69RSt5N2BaojRTC_fNurStltbuI1jRV4NafXcO8E-r_r8JSceqG0u3iFsITk33hH8kZxLkTWSFSQWNPD8iu8qaT6HzkyMhKGDPDjMi-mdv3OQU8XjVQglXacR4xASxsVP_1dDFvIF0POCsm3KXSaVoVrSOSN3OrJMHOSMCluBsbRjuJ95gfLOY44tsWmqRJpkyM2e734Qn-E" alt="Northstar Labs" class="w-full h-full object-cover"></div>
+            <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">BRANDING • REBRAND</span>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Northstar Labs</h2>
+          </a>
+
+          <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html#inquiry" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="aspect-[4/3] overflow-hidden rounded"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA_Rzy47uC32rZDnzwP-MYPT_8fjtMn25wn4c9cT98qC0xKM3kUDJ3J-bjOeKNCAfPqi0eXQ-X-sPypfR4I3PMORvpo86jKsbSPgmeVZ9eNjMcwXKlUd1ORtcSd1sd4gS1f16yZSY86QnVuKkAWoQJIsPZHTljuZMU-x27X8_01S9o0srrZYov02tVJeXAHtAyLdrjYDV3J7LgPuwoTHDrLCCdLyURkMZdcee_kVP_VkywNvGFzPaMq8afxf59_3A" alt="Aura Commerce" class="w-full h-full object-cover"></div>
+            <span class="font-mono text-label-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-md">MARKETING • 3.4X ROAS</span>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Aura Commerce</h2>
+          </a>
+
+          <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html#inquiry" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="aspect-[4/3] overflow-hidden rounded"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCL4fPjESmeH-9KoI2okDgQYrDONjYf8jrIvkaMjTd6z6aDM97tbhVI5Kutw90usILMYD6Wxwzw16a4rDtk-xFyCFAUGw2BnocXGlAeQhjHFVf59mCJ7Ja_RBmOnS47TgiVTgrcVJCoVwrOeKD70x_eHq0xvdOM5OKmVNsR9vn2G8aSYn4J2KPuOZbvCsO0iYRPAIIK2_lT4H_TPmxA8UQHO0wvo_AAPO6upev1fVNiFrJ3Gkm9X3P6iDjH" alt="Kinetix AI" class="w-full h-full object-cover"></div>
+            <span class="font-mono text-label-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-md">VIDEO • 1.8M VIEWS</span>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Kinetix AI</h2>
+          </a>
+
+          <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html#inquiry" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="aspect-[4/3] overflow-hidden rounded"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCFV-fpVery-woGB96a_-cinjWebWa41v1aUcFcRxayCqz7Gmz878misgIapHn-XFilK14o5hWQle7M8vYF4k_leHF-hozYjCzzOJed3pMM8tgMARRIyNazXhU2BbEjGiJZskUw6W53bwpANB11W373PEALMm1Cw1G5py-ZOcfkXCmBeU7OE1PDsgV7JazPDHcJs65U3bQTMPakHQIZRPqa5Wbpmt-A8q4SM-EM1qYbaeW6bt7vd3vq4a5UDxt-0g" alt="Meridian Health" class="w-full h-full object-cover"></div>
+            <span class="font-mono text-label-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-md">WEB &amp; APP • +42% BOOKINGS</span>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Meridian Health</h2>
+          </a>
+
+          <a href="../web-cosmos-editorial-tablet-dark/WebCosmosEditorialTabletDark.html#inquiry" class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="aspect-[4/3] overflow-hidden rounded"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDj5aTpEC7B_yKyOs7Qkh36fngd_2FLovYZqVK7NkYwXh3phFcLciwQIJ5H94u_6wm361Lp2yDbtesSC6kTs-GmO4gOhP4UIZ4eD50PyPjTNt_29H4bAMnNazACPDQaHUQmRb7GEukamy9WNnRxhozSD5BQYLisO78Bz7DZr-5mCGXrUudcQ8Dppuks9HVAQtCUaU4e9OMgKhMQ6JqdZey8e2aRe_TRzk-ADC_wNN-7p2Z-Ku0VSSB5UfXmUg" alt="Solstice Collective" class="w-full h-full object-cover"></div>
+            <span class="font-mono text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">BRANDING • VISUAL SYSTEM</span>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Solstice Collective</h2>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-dark-surface text-dark-on-surface border-t border-dark-outline-variant">
+      <div class="max-w-[768px] mx-auto px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 Web Cosmos — Connect, Create, Thrive.</span>
+        <div class="flex items-center gap-gutter-md font-label text-label-md text-dark-on-surface-variant">
+          <a href="https://blog.webcosmos.io" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md">Blog</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Web+Cosmos" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md">Google Business</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+
+
+</body></html>
