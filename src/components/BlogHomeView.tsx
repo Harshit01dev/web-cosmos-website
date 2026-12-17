@@ -71,6 +71,8 @@ export const BlogHomeView: React.FC<BlogHomeViewProps> = ({
         <img
           src={article.coverImage}
           alt={article.coverAlt}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
@@ -120,6 +122,8 @@ export const BlogHomeView: React.FC<BlogHomeViewProps> = ({
                 <img
                   src={featuredArticle.coverImage}
                   alt={featuredArticle.coverAlt}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </a>

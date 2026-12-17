@@ -143,6 +143,22 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
                 </div>
               </div>
 
+              <div className="flex items-center gap-gutter-md">
+                <span className="w-10 h-10 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                    location_on
+                  </span>
+                </span>
+                <div className="flex flex-col">
+                  <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Studio &amp; Reach
+                  </span>
+                  <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                    Lucknow, UP (Serving Pan-India)
+                  </span>
+                </div>
+              </div>
+
               <div className="flex flex-col gap-gutter-xs pt-gutter-sm">
                 <span className="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   Follow Web Cosmos
@@ -214,7 +230,7 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
                         type="text"
                         value={otherService}
                         onChange={(e) => setOtherService(e.target.value)}
-                        placeholder="e.g., AI Automation, 3D Motion, Consulting..."
+                        placeholder="e.g., Packaging & Merch Design, Landing Pages, E-commerce, SEO/GEO..."
                         className="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"
                       />
                     </label>
@@ -300,13 +316,13 @@ export const InquirySection: React.FC<InquirySectionProps> = ({
 
                 <label className="flex flex-col gap-gutter-xs w-full">
                   <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
-                    Company / Startup
+                    Company / Startup &amp; City
                   </span>
                   <input
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Marvel Studio"
+                    placeholder="e.g., Studio / Brand (Lucknow, Delhi NCR, Mumbai...)"
                     className="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"
                   />
                 </label>

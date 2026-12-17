@@ -6,6 +6,7 @@ import { BlogHomeView } from './components/BlogHomeView';
 import { BlogPostView } from './components/BlogPostView';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { PortfolioView } from './components/PortfolioView';
+import { ServicesPage } from './components/ServicesPage';
 import {
   AboutPage,
   ContactPage,
@@ -18,6 +19,7 @@ import { getSeoMetaForPath } from './lib/routeSeo';
 import type { RouteViewRegistry } from './lib/routeViews';
 
 const SSR_ROUTE_VIEWS: RouteViewRegistry = {
+  ServicesPage,
   PortfolioView,
   CaseStudyModal,
   BlogHomeView,
@@ -43,6 +45,7 @@ export function render(url: string) {
 export function getAllStaticRoutes(): string[] {
   return [
     '/',
+    '/services',
     '/portfolio',
     '/about',
     '/contact',

@@ -1,4 +1,30 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# AI/LLM entity index: https://webcosmos.co.in/llms.txt
+# Full services dossier: https://webcosmos.co.in/llms-full.txt
 Sitemap: https://webcosmos.co.in/sitemap.xml

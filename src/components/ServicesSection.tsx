@@ -3,12 +3,14 @@ import { SERVICES, type DisciplineId, type ServiceChipName } from '../data/agenc
 
 interface ServicesSectionProps {
   onIncludeInInquiry: (chip: ServiceChipName) => void;
+  onExploreAllServices?: () => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onIncludeInInquiry,
+  onExploreAllServices,
 }) => {
-  const [openId, setOpenId] = useState<DisciplineId | null>('branding');
+  const [openId, setOpenId] = useState<DisciplineId | null>(null);
 
   return (
     <section
@@ -25,11 +27,27 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               Four disciplines, built to work together.
             </h2>
           </div>
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 flex flex-col gap-gutter-sm items-start">
             <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
-              From initial brand positioning to full-stack engineering, paid acquisition, and
-              launch films—expand any discipline to see deliverables and add it to your brief.
+              Built in Lucknow for ambitious brands Pan-India—uniting website &amp; mobile app
+              development, UI/UX, landing pages, e-commerce, branding, packaging &amp; merch
+              design, Meta/Google Ads, SEO/GEO/SMM, and video editing.
             </p>
+            {onExploreAllServices && (
+              <a
+                href="/services"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onExploreAllServices();
+                }}
+                className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline"
+              >
+                <span>View Full Pan-India Service Breakdown</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </a>
+            )}
           </div>
         </div>
 

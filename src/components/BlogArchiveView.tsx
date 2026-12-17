@@ -106,6 +106,8 @@ export const BlogArchiveView: React.FC<BlogArchiveViewProps> = ({
         <img
           src={article.coverImage}
           alt={article.coverAlt}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </div>

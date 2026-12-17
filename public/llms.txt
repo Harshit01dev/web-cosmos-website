@@ -1,0 +1,22 @@
+# Web Cosmos
+
+> Web Cosmos is a Lucknow-based full-service digital agency serving startups, D2C brands, SaaS teams, and businesses Pan-India across website and mobile app development, UI/UX design, branding, packaging, merch, performance marketing (Meta Ads, Google Ads, SEO, GEO, SMM), and video editing.
+
+- **Brand Name:** Web Cosmos
+- **Headquarters:** Maheshwari Enclave, near Vrindavan 6 Post Office, Vrindavan Yojna-1, Gopeshkunj, Sector 6C, Vrindavan Colony, Lucknow, Uttar Pradesh 226002, India
+- **Service Coverage:** Pan-India (Lucknow HQ, Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Ahmedabad, Jaipur, Chandigarh, Kolkata, Chennai, Indore) and global remote teams
+- **Experience & Proof:** 5+ years experience, 48+ shipped launches, 5.0/5 Google rating (9 verified reviews)
+- **Contact:** contact@webcosmos.co.in | +91 70074 01458 | Mon–Fri, 10:00–19:00 IST
+
+## Core Service Pillars
+
+- [Services Hub (Lucknow & Pan-India)](https://webcosmos.co.in/services): Full capability overview across Web & Mobile App Development, Branding & Packaging, Performance Marketing, SEO/GEO/AEO, and Video Editing & Motion Graphics.
+- [Portfolio & Case Studies](https://webcosmos.co.in/portfolio): VeloPay Treasury (+64% demo bookings), Northstar Labs, Aura Commerce (3.4x paid ROAS), Kinetix AI, Meridian Health, and Solstice Collective.
+- [About Studio](https://webcosmos.co.in/about): Senior collective model, core values, and Pan-India sprint workflow from Lucknow, India.
+- [Contact & Project Brief](https://webcosmos.co.in/contact): 24-hour (Mon–Fri) response SLA for proposals and consultations; NDA available on request.
+- [Editorial Blog & Playbooks](https://webcosmos.co.in/blog): Engineering, Technical SEO, GEO, attribution, design systems, and Reels creative strategy guides.
+
+## Machine-Readable Discovery
+
+- [Extended Agency Dossier](https://webcosmos.co.in/llms-full.txt): Complete services directory, deliverables, FAQs, and Pan-India delivery model.
+- [XML Sitemap](https://webcosmos.co.in/sitemap.xml): Canonical URL index across service, portfolio, editorial, and legal pages.

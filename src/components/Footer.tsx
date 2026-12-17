@@ -3,6 +3,7 @@ import { BRAND_ASSETS, CONTACT_EMAIL, SOCIAL_LINKS } from '../data/agencyData';
 
 interface FooterProps {
   onNavigateHomeSection: (sectionId?: string) => void;
+  onNavigateServices?: () => void;
   onNavigatePortfolio: () => void;
   onNavigateBlog: () => void;
   onNavigatePath: (path: string) => void;
@@ -10,10 +11,18 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({
   onNavigateHomeSection,
+  onNavigateServices,
   onNavigatePortfolio,
   onNavigateBlog,
   onNavigatePath,
 }) => {
+  const handleServicesLink = () => {
+    if (onNavigateServices) {
+      onNavigateServices();
+    } else {
+      onNavigatePath('/services');
+    }
+  };
   return (
     <footer className="bg-dark-surface dark:bg-dark-surface-container-lowest text-dark-on-surface border-t border-dark-outline-variant">
       <div className="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-section-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
@@ -26,65 +35,67 @@ export const Footer: React.FC<FooterProps> = ({
             }}
             className="flex items-center gap-gutter-sm self-start"
           >
-            <img
-              src={BRAND_ASSETS.logo}
-              alt="Web Cosmos logo"
-              className="w-8 h-8 object-contain shrink-0"
-            />
-            <span className="font-headline text-title-lg text-dark-on-surface">
-              Web Cosmos
-            </span>
-          </a>
-          <p className="font-body text-body-sm text-dark-on-surface-variant">
-            Connect, Create, Thrive. Full-service digital agency in Lucknow, India with 5+ years of
-            shipped launches.
-          </p>
+          <img
+            src={BRAND_ASSETS.logo}
+            alt="Web Cosmos logo"
+            loading="lazy"
+            decoding="async"
+            className="w-8 h-8 object-contain shrink-0"
+          />
+          <span className="font-headline text-title-lg text-dark-on-surface">
+            Web Cosmos
+          </span>
+        </a>
+        <p className="font-body text-body-sm text-dark-on-surface-variant">
+          Connect, Create, Thrive. Lucknow-headquartered digital agency serving Pan-India across web
+          &amp; mobile apps, branding &amp; packaging, Meta/Google Ads, SEO/GEO, and video editing.
+        </p>
           <span className="font-body text-body-sm text-dark-on-surface-variant">
             © 2026 Web Cosmos
           </span>
         </div>
 
         <div className="flex flex-col gap-gutter-sm">
-          <span className="font-mono text-label-md text-dark-primary">SERVICES</span>
+          <span className="font-mono text-label-md text-dark-primary">PAN-INDIA SERVICES</span>
           <a
-            href="/#services"
+            href="/services"
             onClick={(e) => {
               e.preventDefault();
-              onNavigateHomeSection('services');
+              handleServicesLink();
             }}
             className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change"
           >
-            Branding &amp; Design
+            Web, App, UI/UX &amp; E-commerce
           </a>
           <a
-            href="/#services"
+            href="/services"
             onClick={(e) => {
               e.preventDefault();
-              onNavigateHomeSection('services');
+              handleServicesLink();
             }}
             className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change"
           >
-            Website &amp; App Dev
+            Branding, Logo, Packaging &amp; Merch
           </a>
           <a
-            href="/#services"
+            href="/services"
             onClick={(e) => {
               e.preventDefault();
-              onNavigateHomeSection('services');
+              handleServicesLink();
             }}
             className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change"
           >
-            Digital Marketing
+            Meta/Google Ads, SEO, GEO &amp; SMM
           </a>
           <a
-            href="/#services"
+            href="/services"
             onClick={(e) => {
               e.preventDefault();
-              onNavigateHomeSection('services');
+              handleServicesLink();
             }}
             className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change"
           >
-            Content &amp; Video Editing
+            Reels, Shorts &amp; Motion Video
           </a>
         </div>
 

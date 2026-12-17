@@ -17,8 +17,8 @@ export const StudioSection: React.FC = () => {
           </div>
           <div className="lg:col-span-5">
             <p className="font-body text-body-lg text-dark-on-surface-variant text-pretty">
-              We built Web Cosmos so startups and enterprise teams never have to stitch together
-              four separate agencies.
+              Based in Lucknow and collaborating seamlessly with startups and D2C brands Pan-India
+              so you never have to stitch together four separate agencies.
             </p>
           </div>
         </div>
@@ -28,6 +28,8 @@ export const StudioSection: React.FC = () => {
             <img
               src={BRAND_ASSETS.studioTeam}
               alt="Web Cosmos studio team collaborating around design and engineering work"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>

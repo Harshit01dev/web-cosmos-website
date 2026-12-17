@@ -18,8 +18,14 @@ async function bootstrap() {
   const rawPath = startUrl.split('?')[0] || '/';
   const normalizedPath =
     rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath || '/';
+  const hasQueryOverrides = Boolean(
+    parsed.searchQueryParam ||
+      parsed.serviceParam ||
+      parsed.sourceParam === 'blog'
+  );
   const shouldHydrate =
     rootEl.hasChildNodes() &&
+    !hasQueryOverrides &&
     (ssrRoute === null || ssrRoute === normalizedPath);
 
   const app = (

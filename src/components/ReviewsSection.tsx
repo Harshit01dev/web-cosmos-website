@@ -25,6 +25,8 @@ const ReviewAvatar: React.FC<ReviewAvatarProps> = ({ author, src }) => {
     <img
       src={src}
       alt={`${author} Google review profile`}
+      loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className="w-10 h-10 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0"

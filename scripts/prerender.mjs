@@ -34,6 +34,7 @@ function buildSeoHeadTags(seo) {
     `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
     `<meta property="og:type" content="${escapeHtml(seo.ogType || 'website')}" />`,
+    `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
     `<meta property="og:site_name" content="Web Cosmos" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
@@ -152,7 +153,7 @@ async function main() {
     const priority =
       route === '/'
         ? '1.0'
-        : route === '/blog' || route === '/portfolio'
+        : route === '/services' || route === '/blog' || route === '/portfolio'
         ? '0.9'
         : route.startsWith('/blog/') && !route.startsWith('/blog/category/')
         ? '0.8'
@@ -178,11 +179,37 @@ async function main() {
 
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
-  // Generate dist/robots.txt
+  // Generate dist/robots.txt (preserving open search & AI answer engine discovery)
   const robotsTxt = [
     'User-agent: *',
     'Allow: /',
     '',
+    'User-agent: Googlebot',
+    'Allow: /',
+    '',
+    'User-agent: Bingbot',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: ChatGPT-User',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    '',
+    'User-agent: Applebot-Extended',
+    'Allow: /',
+    '',
+    `# AI/LLM entity index: ${SITE_URL}/llms.txt`,
+    `# Full services dossier: ${SITE_URL}/llms-full.txt`,
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     '',
   ].join('\n');

@@ -13,6 +13,7 @@ interface HeaderProps {
   onSearchSubmit: () => void;
   onToggleTheme: () => void;
   onNavigateHomeSection: (sectionId?: string) => void;
+  onNavigateServices?: () => void;
   onNavigatePortfolio: () => void;
   onNavigateBlog: () => void;
   onNavigateBlogArchive: () => void;
@@ -28,6 +29,7 @@ export const Header: React.FC<HeaderProps> = ({
   onSearchSubmit,
   onToggleTheme,
   onNavigateHomeSection,
+  onNavigateServices,
   onNavigatePortfolio,
   onNavigateBlog,
   onNavigateBlogArchive,
@@ -52,6 +54,16 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileMenuOpen(false);
     setSearchOpen(false);
     onNavigatePortfolio();
+  };
+
+  const handleServicesNav = () => {
+    setMobileMenuOpen(false);
+    setSearchOpen(false);
+    if (onNavigateServices) {
+      onNavigateServices();
+    } else {
+      onNavigatePath('/services');
+    }
   };
 
   const handleBlogNav = () => {
@@ -118,6 +130,7 @@ export const Header: React.FC<HeaderProps> = ({
           <img
             src={BRAND_ASSETS.logo}
             alt="Web Cosmos logo"
+            decoding="async"
             className="w-9 h-9 md:w-10 md:h-10 object-contain shrink-0"
           />
           <div className="flex flex-col">
@@ -155,14 +168,19 @@ export const Header: React.FC<HeaderProps> = ({
             Work
           </a>
           <a
-            href="/#services"
+            href="/services"
+            aria-current={activePage === 'services' ? 'page' : undefined}
             onClick={(e) => {
               e.preventDefault();
-              handleHomeNav('services');
+              handleServicesNav();
             }}
-            className="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
+            className={`font-label text-label-lg transition-colors duration-state-change ${
+              activePage === 'services'
+                ? 'text-light-primary dark:text-dark-primary'
+                : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary'
+            }`}
           >
-            Capabilities
+            Services
           </a>
           <a
             href={activePage === 'home' ? '#about' : '/about'}
@@ -389,14 +407,14 @@ export const Header: React.FC<HeaderProps> = ({
             About Studio
           </a>
           <a
-            href="/#services"
+            href="/services"
             onClick={(e) => {
               e.preventDefault();
-              handleHomeNav('services');
+              handleServicesNav();
             }}
             className="w-full text-left py-gutter-sm px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
           >
-            Capabilities
+            Services (Pan-India)
           </a>
           <a
             href="/contact"

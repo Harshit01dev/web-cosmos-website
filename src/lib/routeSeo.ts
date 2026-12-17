@@ -1,4 +1,9 @@
 import {
+  AGENCY_FAQS,
+  SERVICE_PILLARS_DETAIL,
+  type ServiceChipName,
+} from '../data/agencyData';
+import {
   BLOG_ARTICLES,
   BLOG_CATEGORIES,
   type BlogArticle,
@@ -7,13 +12,17 @@ import {
 import {
   DEFAULT_OG_IMAGE,
   getArticleSchema,
+  getBreadcrumbSchema,
+  getFaqSchema,
   getOrganizationSchema,
+  getWebSiteSchema,
   SITE_URL,
   type PageSeoMeta,
 } from './seo';
 
 export type ActivePage =
   | 'home'
+  | 'services'
   | 'portfolio'
   | 'blog'
   | 'blog-category'
@@ -30,6 +39,24 @@ export interface ParsedRoute {
   articleSlug: string;
   workSlug?: string;
   sourceParam: string | null;
+  searchQueryParam: string | null;
+  serviceParam: ServiceChipName | null;
+}
+
+const VALID_SERVICE_CHIPS: readonly ServiceChipName[] = [
+  'Branding & Design',
+  'Website & App Dev',
+  'Digital Marketing',
+  'Content & Video Editing',
+  'Other',
+];
+
+function parseServiceChipParam(raw: string | null): ServiceChipName | null {
+  if (!raw) return null;
+  const match = VALID_SERVICE_CHIPS.find(
+    (c) => c.toLowerCase() === raw.trim().toLowerCase()
+  );
+  return match ?? null;
 }
 
 export function parseLocationPath(fullPath: string): ParsedRoute {
@@ -38,11 +65,30 @@ export function parseLocationPath(fullPath: string): ParsedRoute {
     rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname || '/';
   const params = new URLSearchParams(rawSearch);
   const sourceParam = params.get('source');
+  const searchQueryParam = params.get('q');
+  const serviceParam = parseServiceChipParam(params.get('service'));
 
   const defaultSlug = BLOG_ARTICLES[1]?.slug ?? BLOG_ARTICLES[0]?.slug ?? '';
 
+  if (cleanPath === '/services') {
+    return {
+      page: 'services',
+      category: 'marketing',
+      articleSlug: defaultSlug,
+      sourceParam,
+      searchQueryParam,
+      serviceParam,
+    };
+  }
   if (cleanPath === '/portfolio') {
-    return { page: 'portfolio', category: 'marketing', articleSlug: defaultSlug, sourceParam };
+    return {
+      page: 'portfolio',
+      category: 'marketing',
+      articleSlug: defaultSlug,
+      sourceParam,
+      searchQueryParam,
+      serviceParam,
+    };
   }
   if (cleanPath.startsWith('/work/')) {
     const workSlug = cleanPath.replace('/work/', '');
@@ -52,34 +98,86 @@ export function parseLocationPath(fullPath: string): ParsedRoute {
       articleSlug: defaultSlug,
       workSlug,
       sourceParam,
+      searchQueryParam,
+      serviceParam,
     };
   }
   if (cleanPath === '/about') {
-    return { page: 'about', category: 'marketing', articleSlug: defaultSlug, sourceParam };
+    return {
+      page: 'about',
+      category: 'marketing',
+      articleSlug: defaultSlug,
+      sourceParam,
+      searchQueryParam,
+      serviceParam,
+    };
   }
   if (cleanPath === '/contact') {
-    return { page: 'contact', category: 'marketing', articleSlug: defaultSlug, sourceParam };
+    return {
+      page: 'contact',
+      category: 'marketing',
+      articleSlug: defaultSlug,
+      sourceParam,
+      searchQueryParam,
+      serviceParam,
+    };
   }
   if (cleanPath === '/privacy-policy') {
-    return { page: 'privacy-policy', category: 'marketing', articleSlug: defaultSlug, sourceParam };
+    return {
+      page: 'privacy-policy',
+      category: 'marketing',
+      articleSlug: defaultSlug,
+      sourceParam,
+      searchQueryParam,
+      serviceParam,
+    };
   }
   if (cleanPath === '/terms') {
-    return { page: 'terms', category: 'marketing', articleSlug: defaultSlug, sourceParam };
+    return {
+      page: 'terms',
+      category: 'marketing',
+      articleSlug: defaultSlug,
+      sourceParam,
+      searchQueryParam,
+      serviceParam,
+    };
   }
   if (cleanPath === '/disclaimer') {
-    return { page: 'disclaimer', category: 'marketing', articleSlug: defaultSlug, sourceParam };
+    return {
+      page: 'disclaimer',
+      category: 'marketing',
+      articleSlug: defaultSlug,
+      sourceParam,
+      searchQueryParam,
+      serviceParam,
+    };
   }
   if (cleanPath === '/blog') {
-    return { page: 'blog', category: 'marketing', articleSlug: defaultSlug, sourceParam };
+    return {
+      page: 'blog',
+      category: 'marketing',
+      articleSlug: defaultSlug,
+      sourceParam,
+      searchQueryParam,
+      serviceParam,
+    };
   }
   if (cleanPath.startsWith('/blog/category/')) {
     const rawCat = cleanPath.replace('/blog/category/', '') as BlogCategoryId;
-    const validCats: BlogCategoryId[] = ['all', 'marketing', 'web-dev', 'branding', 'video'];
+    const validCats: BlogCategoryId[] = [
+      'all',
+      'marketing',
+      'web-dev',
+      'branding',
+      'video',
+    ];
     return {
       page: 'blog-category',
       category: validCats.includes(rawCat) ? rawCat : 'marketing',
       articleSlug: defaultSlug,
       sourceParam,
+      searchQueryParam,
+      serviceParam,
     };
   }
   if (cleanPath.startsWith('/blog/')) {
@@ -90,6 +188,8 @@ export function parseLocationPath(fullPath: string): ParsedRoute {
       category: found?.category ?? 'marketing',
       articleSlug: slug || defaultSlug,
       sourceParam,
+      searchQueryParam,
+      serviceParam,
     };
   }
 
@@ -98,6 +198,8 @@ export function parseLocationPath(fullPath: string): ParsedRoute {
     category: 'marketing',
     articleSlug: defaultSlug,
     sourceParam,
+    searchQueryParam,
+    serviceParam,
   };
 }
 
@@ -108,42 +210,133 @@ export function getSeoMetaForPath(
   const parsed = parseLocationPath(fullPath);
 
   switch (parsed.page) {
+    case 'services':
+      return {
+        title:
+          'Services — Web, App, Branding, Packaging, Ads, SEO & Video | Web Cosmos Lucknow',
+        description:
+          'Pan-India digital services from our Lucknow studio: website & mobile app development, UI/UX, landing pages, e-commerce, logo, packaging & merch design, Meta & Google Ads, SEO, GEO, SMM, Reels & motion graphics.',
+        path: '/services',
+        ogImage: DEFAULT_OG_IMAGE,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            getWebSiteSchema(),
+            getOrganizationSchema(),
+            {
+              '@type': 'CollectionPage',
+              '@id': `${SITE_URL}/services#webpage`,
+              url: `${SITE_URL}/services`,
+              name: 'Web Cosmos Digital Agency Services (Lucknow & Pan-India)',
+              description:
+                'Full-service digital capabilities across web/app development, UI/UX, branding, packaging, merch, performance marketing, SEO, GEO, SMM, and video production.',
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              about: { '@id': `${SITE_URL}/#organization` },
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: SERVICE_PILLARS_DETAIL.map((pillar, index) => ({
+                  '@type': 'ListItem',
+                  position: index + 1,
+                  item: {
+                    '@type': 'Service',
+                    name: pillar.name,
+                    description: pillar.summaryAnswer,
+                    provider: { '@id': `${SITE_URL}/#organization` },
+                    areaServed: 'India',
+                  },
+                })),
+              },
+            },
+            getFaqSchema(AGENCY_FAQS),
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Services', path: '/services' },
+            ]),
+          ],
+        },
+      };
+
     case 'portfolio':
       return {
-        title: 'Selected Work & Case Studies — Web Cosmos',
+        title: 'Selected Work & Case Studies — Web Cosmos (Lucknow & Pan-India)',
         description:
-          'Explore selected Web Cosmos client transformations across branding, Next.js web & app engineering, paid growth, and launch video production.',
+          'Explore Web Cosmos case studies across custom websites, mobile apps, UI/UX, D2C e-commerce, branding, Meta & Google Ads performance marketing, SEO, and launch video production.',
         path: '/portfolio',
         jsonLd: {
           '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'Web Cosmos Portfolio',
-          url: `${SITE_URL}/portfolio`,
-          description:
-            'Client case studies in branding, web engineering, digital marketing, and video production.',
+          '@graph': [
+            getWebSiteSchema(),
+            {
+              '@type': 'CollectionPage',
+              '@id': `${SITE_URL}/portfolio#webpage`,
+              name: 'Web Cosmos Portfolio & Case Studies',
+              url: `${SITE_URL}/portfolio`,
+              description:
+                'Client case studies in branding, web & mobile engineering, performance marketing, and video production.',
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              about: { '@id': `${SITE_URL}/#organization` },
+            },
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Portfolio', path: '/portfolio' },
+            ]),
+          ],
         },
       };
 
     case 'about':
       return {
-        title: 'About Web Cosmos — Digital Agency in Lucknow, India',
+        title:
+          'About Web Cosmos — Digital Agency in Lucknow Serving Pan-India',
         description:
-          'Learn about Web Cosmos, a full-service digital agency in Lucknow, India uniting branding, web & app engineering, digital marketing, and video editing.',
+          'Headquartered in Vrindavan Colony, Lucknow, Web Cosmos unites web & mobile developers, UI/UX & packaging designers, Meta/Google Ads & SEO/GEO strategists, and video editors for clients Pan-India.',
         path: '/about',
-        jsonLd: getOrganizationSchema(),
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            getWebSiteSchema(),
+            getOrganizationSchema(),
+            {
+              '@type': 'AboutPage',
+              '@id': `${SITE_URL}/about#webpage`,
+              url: `${SITE_URL}/about`,
+              name: 'About Web Cosmos — Lucknow & Pan-India Digital Agency',
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              mainEntity: { '@id': `${SITE_URL}/#organization` },
+            },
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'About', path: '/about' },
+            ]),
+          ],
+        },
       };
 
     case 'contact':
       return {
-        title: 'Contact Web Cosmos — Start a Project',
+        title:
+          'Contact Web Cosmos — Hire Lucknow & Pan-India Digital Agency',
         description:
-          'Start a project or book a consultation with Web Cosmos in Lucknow, India. Expect a detailed response within 24 hours (Mon–Fri).',
+          'Book a project consultation with Web Cosmos in Lucknow, India (serving Pan-India). Get a clear scope within 24 hours for websites, apps, branding, packaging, Meta/Google Ads, SEO/GEO, or video editing.',
         path: '/contact',
         jsonLd: {
           '@context': 'https://schema.org',
-          '@type': 'ContactPage',
-          name: 'Contact Web Cosmos',
-          url: `${SITE_URL}/contact`,
+          '@graph': [
+            getWebSiteSchema(),
+            getOrganizationSchema(),
+            {
+              '@type': 'ContactPage',
+              '@id': `${SITE_URL}/contact#webpage`,
+              name: 'Contact Web Cosmos',
+              url: `${SITE_URL}/contact`,
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              mainEntity: { '@id': `${SITE_URL}/#organization` },
+            },
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Contact', path: '/contact' },
+            ]),
+          ],
         },
       };
 
@@ -155,11 +348,19 @@ export function getSeoMetaForPath(
         path: '/privacy-policy',
         jsonLd: {
           '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: 'Privacy Policy — Web Cosmos',
-          url: `${SITE_URL}/privacy-policy`,
-          description:
-            'Privacy Policy for Web Cosmos (webcosmos.co.in) detailing contact data usage, analytics, and Google AdSense / DoubleClick cookie disclosures.',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: 'Privacy Policy — Web Cosmos',
+              url: `${SITE_URL}/privacy-policy`,
+              description:
+                'Privacy Policy for Web Cosmos (webcosmos.co.in) detailing contact data usage, analytics, and Google AdSense / DoubleClick cookie disclosures.',
+            },
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Privacy Policy', path: '/privacy-policy' },
+            ]),
+          ],
         },
       };
 
@@ -171,11 +372,19 @@ export function getSeoMetaForPath(
         path: '/terms',
         jsonLd: {
           '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: 'Terms & Conditions — Web Cosmos',
-          url: `${SITE_URL}/terms`,
-          description:
-            'Terms and Conditions governing use of webcosmos.co.in, editorial content licensing, and Web Cosmos agency engagements.',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: 'Terms & Conditions — Web Cosmos',
+              url: `${SITE_URL}/terms`,
+              description:
+                'Terms and Conditions governing use of webcosmos.co.in, editorial content licensing, and Web Cosmos agency engagements.',
+            },
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Terms & Conditions', path: '/terms' },
+            ]),
+          ],
         },
       };
 
@@ -187,30 +396,48 @@ export function getSeoMetaForPath(
         path: '/disclaimer',
         jsonLd: {
           '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: 'Disclaimer — Web Cosmos',
-          url: `${SITE_URL}/disclaimer`,
-          description:
-            'Editorial, performance metrics, external links, and Google AdSense advertising disclosures for Web Cosmos (webcosmos.co.in).',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: 'Disclaimer — Web Cosmos',
+              url: `${SITE_URL}/disclaimer`,
+              description:
+                'Editorial, performance metrics, external links, and Google AdSense advertising disclosures for Web Cosmos (webcosmos.co.in).',
+            },
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Disclaimer', path: '/disclaimer' },
+            ]),
+          ],
         },
       };
 
     case 'blog':
       return {
-        title: 'Editorial Blog — Web Engineering, SEO & Growth | Web Cosmos',
+        title:
+          'Editorial Blog — Web Engineering, SEO, GEO & Growth | Web Cosmos',
         description:
-          'Actionable playbooks from Web Cosmos on Next.js architecture, server-side paid attribution, design systems, technical SEO, and launch video.',
+          'Actionable playbooks from Web Cosmos (Lucknow & Pan-India) on web & mobile engineering, technical SEO, GEO, Meta & Google Ads attribution, branding systems, and Reels/launch video.',
         path: '/blog',
         jsonLd: {
           '@context': 'https://schema.org',
-          '@type': 'Blog',
-          name: 'Web Cosmos Editorial Blog',
-          url: `${SITE_URL}/blog`,
-          publisher: {
-            '@type': 'Organization',
-            name: 'Web Cosmos',
-            url: SITE_URL,
-          },
+          '@graph': [
+            getWebSiteSchema(),
+            {
+              '@type': 'Blog',
+              '@id': `${SITE_URL}/blog#blog`,
+              name: 'Web Cosmos Editorial Blog',
+              url: `${SITE_URL}/blog`,
+              inLanguage: 'en-IN',
+              publisher: {
+                '@id': `${SITE_URL}/#organization`,
+              },
+            },
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Editorial Blog', path: '/blog' },
+            ]),
+          ],
         },
       };
 
@@ -224,10 +451,21 @@ export function getSeoMetaForPath(
         path: `/blog/category/${cat.id}`,
         jsonLd: {
           '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: `${cat.label} — Web Cosmos Blog`,
-          url: `${SITE_URL}/blog/category/${cat.id}`,
-          description: cat.description,
+          '@graph': [
+            getWebSiteSchema(),
+            {
+              '@type': 'CollectionPage',
+              name: `${cat.label} — Web Cosmos Blog`,
+              url: `${SITE_URL}/blog/category/${cat.id}`,
+              description: cat.description,
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+            },
+            getBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: 'Editorial Blog', path: '/blog' },
+              { name: cat.label, path: `/blog/category/${cat.id}` },
+            ]),
+          ],
         },
       };
     }
@@ -250,12 +488,29 @@ export function getSeoMetaForPath(
     case 'home':
     default:
       return {
-        title: 'Web Cosmos — Editorial Digital Agency | Connect, Create, Thrive',
+        title:
+          'Web Cosmos — Digital Agency in Lucknow Serving Pan-India | Web, Branding, Ads & Video',
         description:
-          'Connect, Create, Thrive. Web Cosmos unites branding, website and app development, digital marketing, and video editing for ambitious founders.',
+          'Lucknow-based digital agency serving Pan-India: website & mobile app development, UI/UX, landing pages, e-commerce, branding, logo, packaging & merch design, Meta & Google Ads, SEO, GEO, SMM, and Reels video editing.',
         path: '/',
         ogImage: DEFAULT_OG_IMAGE,
-        jsonLd: getOrganizationSchema(),
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            getWebSiteSchema(),
+            getOrganizationSchema(),
+            {
+              '@type': 'WebPage',
+              '@id': `${SITE_URL}/#webpage`,
+              url: `${SITE_URL}/`,
+              name: 'Web Cosmos — Lucknow & Pan-India Digital Agency',
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              about: { '@id': `${SITE_URL}/#organization` },
+              inLanguage: 'en-IN',
+            },
+            getFaqSchema(AGENCY_FAQS),
+          ],
+        },
       };
   }
 }

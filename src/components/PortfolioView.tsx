@@ -94,6 +94,8 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
                   <img
                     src={project.image}
                     alt={project.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-panel-expand ease-panel-expand group-hover:scale-[1.03]"
                   />
                 </div>

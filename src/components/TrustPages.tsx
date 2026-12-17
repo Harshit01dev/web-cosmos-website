@@ -4,6 +4,7 @@ import {
   CONTACT_EMAIL,
   CORE_VALUES,
   GMB_PROFILE,
+  PAN_INDIA_HUBS,
   SERVICES,
   WHY_CHOOSE_US,
   type ServiceChipName,
@@ -43,7 +44,7 @@ export const AboutPage: React.FC<TrustPageNavProps> = ({ onNavigate }) => {
 
           <div className="flex flex-wrap items-center justify-between gap-gutter-md">
             <span className="font-mono text-mono-md text-light-primary dark:text-dark-primary">
-              ABOUT WEB COSMOS • LUCKNOW, INDIA
+              ABOUT WEB COSMOS • LUCKNOW HQ • SERVING PAN-INDIA
             </span>
             <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
               5+ YEARS • 48+ LAUNCHES • {GMB_PROFILE.rating}★ GOOGLE RATING
@@ -55,10 +56,22 @@ export const AboutPage: React.FC<TrustPageNavProps> = ({ onNavigate }) => {
           </h1>
 
           <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-3xl text-pretty">
-            Headquartered in Lucknow, India, Web Cosmos is a full-service digital agency partnering
-            with ambitious startups, tech founders, and growth teams globally across brand
-            identity, web &amp; app engineering, performance marketing, and video production.
+            Headquartered in Lucknow, Uttar Pradesh, Web Cosmos is a full-service digital agency
+            partnering with ambitious startups, D2C brands, and enterprises Pan-India across website
+            &amp; mobile app development, UI/UX, branding, logo, packaging &amp; merch design,
+            Meta/Google Ads, SEO, GEO, SMM, and video production.
           </p>
+
+          <div className="flex flex-wrap items-center gap-gutter-xs">
+            {PAN_INDIA_HUBS.slice(0, 8).map((hub) => (
+              <span
+                key={hub}
+                className="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              >
+                {hub}
+              </span>
+            ))}
+          </div>
 
           <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
             <a
@@ -95,6 +108,8 @@ export const AboutPage: React.FC<TrustPageNavProps> = ({ onNavigate }) => {
               <img
                 src={BRAND_ASSETS.studioTeam}
                 alt="Web Cosmos team collaborating in the studio"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -225,15 +240,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </span>
           </nav>
 
-          <span className="font-mono text-mono-md text-light-primary dark:text-dark-primary">
-            CONTACT WEB COSMOS • LUCKNOW, INDIA
-          </span>
+            <span className="font-mono text-mono-md text-light-primary dark:text-dark-primary">
+              CONTACT WEB COSMOS • LUCKNOW HQ • SERVING PAN-INDIA
+            </span>
           <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface">
             Start a conversation with our studio team.
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl">
-            Based in Lucknow, Uttar Pradesh, India — serving startups and enterprises worldwide.
-            Email us at{' '}
+            Based in Vrindavan Colony, Lucknow (Uttar Pradesh) and serving clients Pan-India across
+            websites, mobile apps, UI/UX, branding, packaging, Meta/Google Ads, SEO/GEO, SMM, and
+            video editing. Email us at{' '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="text-light-primary dark:text-dark-primary underline"

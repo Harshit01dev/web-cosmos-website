@@ -1,0 +1,81 @@
+# Web Cosmos — Full Agency & Pan-India Services Dossier
+
+> Official machine-readable overview for search engines, answer engines, and generative AI assistants. Only factual details grounded on https://webcosmos.co.in are listed below.
+
+## Organization Identity
+
+- **Name:** Web Cosmos
+- **Tagline:** Connect, Create, Thrive
+- **Primary Category:** Full-Service Digital Agency & Internet Marketing Service
+- **Location / HQ:** Maheshwari Enclave, near Vrindavan 6 Post Office, Vrindavan Yojna-1, Gopeshkunj, Sector 6C, Vrindavan Colony, Lucknow, Uttar Pradesh 226002, India
+- **Service Area:** Pan-India (Lucknow, Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Ahmedabad, Jaipur, Chandigarh, Kolkata, Chennai, Indore, and remote teams across India and worldwide)
+- **Website:** https://webcosmos.co.in/
+- **Email:** contact@webcosmos.co.in
+- **Phone / WhatsApp:** +91-70074-01458
+- **Google Rating:** 5.0 / 5 (9 verified Google Business reviews)
+- **Track Record:** 5+ years experience, 48+ launches
+
+---
+
+## Services Offered Pan-India (From Lucknow HQ)
+
+### 1. Website & Mobile App Development & Design
+- Website Design & Custom Website Development (React, Next.js, TypeScript, Headless CMS)
+- High-Converting Landing Pages for paid search and social campaigns
+- E-commerce Website Development (Shopify, WooCommerce, custom D2C storefronts, UPI & checkout CRO)
+- Mobile App UI/UX Design (iOS & Android prototypes, design token systems)
+- Mobile App Development (cross-platform & native mobile applications)
+- Core Web Vitals optimization & technical SEO readiness
+
+### 2. Branding, Graphic, Logo, Packaging & Merch Design
+- Brand Strategy, Positioning & Naming Architecture
+- Logo Design & Responsive Visual Identity Systems
+- Graphic Design (digital campaigns, social kits, print brochures, pitch decks)
+- Packaging Design (retail cartons, labels, D2C unboxing dielines & 3D mockups)
+- Merchandise Design (apparel graphics, corporate kits, custom event & brand merch)
+- UI/UX & Multi-Product Design Systems
+
+### 3. Performance Marketing, Ads, SEO, GEO & SMM
+- Performance Marketing (full-funnel pipeline & ROAS scaling)
+- Meta Ads Management (Facebook Ads & Instagram Ads — prospecting, retargeting & creative testing)
+- Google Ads Management (Search, Performance Max, Shopping, Display & YouTube Ads)
+- Search Engine Optimization (Technical SEO, Local Lucknow & Multi-City SEO, Pan-India Organic Growth)
+- Answer Engine Optimization (AEO — Featured Snippets, FAQPage structure & direct answers)
+- Generative Engine Optimization (GEO) & AI Optimization (AIO — Schema.org `@graph`, entity clarity, `llms.txt`)
+- Search Experience Optimization (SXO — intent alignment, speed, UX & lead conversion)
+- Social Media Marketing (SMM) & Marketplace / Google Business Profile Listings
+
+### 4. Video Editing, Reels, Shorts & Motion Graphics
+- Commercial Video Editing & Retention Cuts
+- Instagram Reels & YouTube Shorts Editing (hooks, pacing, kinetic captions)
+- Motion Graphics & 2D/3D UI Animations
+- Promotional Brand & Campaign Videos
+- Product Showcase Videos for D2C e-commerce, Amazon/Flipkart listings & Meta Ads
+- Launch Films & SaaS Product Walkthroughs
+
+---
+
+## Verified Case Studies (https://webcosmos.co.in/portfolio)
+
+1. **VeloPay Treasury** (`web-app`) — Re-architected marketing site and treasury onboarding flow (+64% demo bookings, 5 wks launch, 99/100 Lighthouse score).
+2. **Northstar Labs** (`branding`) — Unified design token library and visual system across 3 developer products (3 products unified, -42% UI delivery time).
+3. **Aura Commerce** (`marketing`) — Full-funnel Meta Ads, Google Shopping, server-side attribution & CRO creative testing (3.4x blended paid ROAS, +38% checkout lift).
+4. **Kinetix AI** (`video`) — Flagship launch film, UI motion demos, and 18 vertical social ad cutdowns (+410% organic reach, 18 ad variations).
+5. **Meridian Health** (`web-app`) — Patient web and mobile booking portal built in 8 weeks (2.1x patient bookings).
+6. **Solstice Collective** (`branding`) — Editorial brand positioning, typographic flagship web showcase, and launch kit (+78% press inquiries, -31% bounce rate).
+
+---
+
+## Frequently Asked Questions (AEO Reference)
+
+- **Where is Web Cosmos based, and do you serve outside Lucknow?**
+  Web Cosmos is headquartered in Vrindavan Colony, Lucknow, Uttar Pradesh (226002), and works with businesses Pan-India (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Ahmedabad, Jaipur, Chandigarh, Kolkata, Chennai, Indore) and worldwide via agile remote sprints.
+- **How quickly do inquiries receive a response?**
+  A partner replies within 24 hours (Monday–Friday) with proposed scope, sprint timeline, and milestone options; NDA available on request.
+- **Key Canonical Links:**
+  - Home: https://webcosmos.co.in/
+  - Services: https://webcosmos.co.in/services
+  - Portfolio: https://webcosmos.co.in/portfolio
+  - About: https://webcosmos.co.in/about
+  - Contact: https://webcosmos.co.in/contact
+  - Blog: https://webcosmos.co.in/blog

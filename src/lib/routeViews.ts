@@ -4,10 +4,12 @@ import type { BlogHomeViewProps } from '../components/BlogHomeView';
 import type { BlogPostViewProps } from '../components/BlogPostView';
 import type { CaseStudyModalProps } from '../components/CaseStudyModal';
 import type { PortfolioViewProps } from '../components/PortfolioView';
+import type { ServicesPageProps } from '../components/ServicesPage';
 import type { ContactPageProps, TrustPageNavProps } from '../components/TrustPages';
 import type { ActivePage } from './routeSeo';
 
 export interface RouteViewRegistry {
+  ServicesPage?: ComponentType<ServicesPageProps>;
   PortfolioView?: ComponentType<PortfolioViewProps>;
   CaseStudyModal?: ComponentType<CaseStudyModalProps>;
   BlogHomeView?: ComponentType<BlogHomeViewProps>;
@@ -45,7 +47,13 @@ export async function loadRouteViewsForPage(
 ): Promise<Partial<RouteViewRegistry>> {
   const loaders: Array<Promise<Partial<RouteViewRegistry>>> = [];
 
-  if (page === 'portfolio') {
+  if (page === 'services') {
+    loaders.push(
+      import('../components/ServicesPage').then((m) => ({
+        ServicesPage: m.ServicesPage,
+      }))
+    );
+  } else if (page === 'portfolio') {
     loaders.push(
       import('../components/PortfolioView').then((m) => ({
         PortfolioView: m.PortfolioView,

@@ -54,6 +54,24 @@ export interface StudioPrinciple {
   description: string;
 }
 
+export interface AgencyFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  topic: string;
+}
+
+export interface ServicePillarDetail {
+  id: DisciplineId;
+  name: string;
+  chipName: ServiceChipName;
+  shortTag: string;
+  summaryAnswer: string;
+  idealFor: string;
+  typicalSprint: string;
+  capabilities: string[];
+}
+
 export const BRAND_ASSETS = {
   logo: '/images/logo.png',
   showreelLandscape: '/images/showreel-landscape.jpg',
@@ -64,10 +82,10 @@ export const BRAND_ASSETS = {
 export const SHOWREEL_MEDIA = {
   landscapeYoutubeUrl: 'https://youtu.be/Mg0oC12fEtE?si=CjhA8HRN3M5B6Vs7',
   landscapeEmbedUrl:
-    'https://www.youtube.com/embed/Mg0oC12fEtE?autoplay=1&rel=0&playsinline=1&modestbranding=1',
+    'https://www.youtube.com/embed/Mg0oC12fEtE?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1',
   portraitYoutubeUrl: 'https://youtube.com/shorts/ucJkdhGnIIA?si=zDkncEq6Cuy-Icur',
   portraitEmbedUrl:
-    'https://www.youtube.com/embed/ucJkdhGnIIA?autoplay=1&rel=0&playsinline=1&modestbranding=1',
+    'https://www.youtube.com/embed/ucJkdhGnIIA?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1',
 };
 
 export const TRUST_PARTNERS = [
@@ -265,79 +283,234 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
 ];
 
+export const PAN_INDIA_HUBS: string[] = [
+  'Lucknow (Studio HQ)',
+  'Delhi NCR',
+  'Mumbai',
+  'Bengaluru',
+  'Hyderabad',
+  'Pune',
+  'Ahmedabad',
+  'Jaipur',
+  'Chandigarh',
+  'Kolkata',
+  'Chennai',
+  'Indore',
+];
+
 export const SERVICES: ServiceDiscipline[] = [
-  {
-    id: 'branding',
-    name: 'Branding & Design',
-    chipName: 'Branding & Design',
-    icon: 'palette',
-    subtitle:
-      'Visual identity, logo designing, graphic design, design systems, and category-defining product UX.',
-    deliverables: [
-      'Brand Strategy & Positioning',
-      'Logo Designing',
-      'Logo & Visual Identity',
-      'Graphic Design',
-      'UI/UX & Design Systems',
-      'Investor Pitch Decks',
-    ],
-  },
   {
     id: 'web-app',
     name: 'Website & App Development & Design',
     chipName: 'Website & App Dev',
     icon: 'code',
     subtitle:
-      'High-converting websites, SaaS web apps, mobile app design, and native mobile products.',
+      'Conversion-engineered websites, mobile app design & development, UI/UX prototyping, landing pages, and e-commerce builds.',
     deliverables: [
-      'Website Design',
-      'Website Development',
-      'Mobile App Design',
-      'Mobile App Development',
-      'Custom Marketing Websites',
-      'React & Next.js Web Apps',
-      'iOS & Android Mobile Apps',
-      'E-commerce & Headless CMS',
+      'Website Design & Development',
+      'Mobile App Design (UI/UX)',
+      'iOS & Android App Development',
+      'High-Converting Landing Pages',
+      'E-commerce Websites',
+      'React, Next.js & Full-Stack Apps',
+      'Headless CMS & Core Web Vitals',
     ],
   },
   {
     id: 'marketing',
-    name: 'Digital Marketing',
+    name: 'Performance & Digital Marketing',
     chipName: 'Digital Marketing',
     icon: 'trending_up',
     subtitle:
-      'Full-funnel acquisition, Google & Meta ads, SEO, GEO (AI SEO), local & marketplace listings, and CRO.',
+      'ROI-focused performance marketing, Meta Ads, Google Ads, technical & local SEO, GEO (AI SEO), AEO, and social media marketing.',
     deliverables: [
-      'Website Advertising Services',
-      'Google Ads',
-      'Meta Ads',
-      'Facebook Ads',
-      'Instagram Marketing',
-      'Social Media Marketing',
-      'SEO',
-      'Technical SEO & Organic',
-      'GEO (AI SEO)',
-      'Google Local Listing',
-      'Product Listing (Amazon, Flipkart, etc.)',
-      'Paid Search & Social Ads',
-      'Conversion Rate Optimization',
-      'Lifecycle Email & CRM',
+      'Performance Marketing',
+      'Meta Ads (Facebook & Instagram)',
+      'Google Ads (Search & YouTube)',
+      'SEO (Technical, Local & Pan-India)',
+      'GEO (Generative Engine Optimization)',
+      'AEO & AI Search Optimization',
+      'Social Media Marketing (SMM)',
+      'Conversion Rate Optimization (CRO)',
+      'Google Business & Marketplace Listings',
+    ],
+  },
+  {
+    id: 'branding',
+    name: 'Branding & Visual Design',
+    chipName: 'Branding & Design',
+    icon: 'palette',
+    subtitle:
+      'Strategic branding, logo design, graphic design, packaging design, merch design, and tactile UI/UX systems.',
+    deliverables: [
+      'Brand Identity & Positioning',
+      'Logo Design',
+      'Graphic Design',
+      'Packaging Design',
+      'Merch Design',
+      'UI/UX Design & Systems',
+      'Brand Guidelines & Pitch Decks',
     ],
   },
   {
     id: 'video',
-    name: 'Content & Video Editing',
+    name: 'Video Editing & Motion Production',
     chipName: 'Content & Video Editing',
     icon: 'videocam',
     subtitle:
-      'Digital video editing, launch films, short-form social reels, motion graphics, and editorial copy.',
+      'Retention-cut video editing, Instagram Reels, YouTube Shorts, motion graphics, promotional films, and product showcase videos.',
     deliverables: [
-      'Digital Video Editing',
-      'Product Launch Films',
-      'Short-Form Reels & Ads',
-      'Motion Graphics & UI Demos',
-      'Editorial & UX Copywriting',
+      'Commercial Video Editing',
+      'Instagram Reels & YouTube Shorts',
+      'Motion Graphics & UI Animations',
+      'Promotional Videos',
+      'Product Showcase Videos',
+      'Performance Ad Creatives',
     ],
+  },
+];
+
+export const SERVICE_PILLARS_DETAIL: ServicePillarDetail[] = [
+  {
+    id: 'web-app',
+    name: 'Website & Mobile App Development & Design',
+    chipName: 'Website & App Dev',
+    shortTag: 'WEB, MOBILE APPS & E-COMMERCE',
+    summaryAnswer:
+      'Web Cosmos designs and engineers custom responsive websites, high-converting landing pages, D2C e-commerce storefronts, and iOS/Android mobile applications built for fast load speed and Pan-India scale.',
+    idealFor: 'D2C brands, SaaS startups, clinics, real estate & Pan-India service businesses',
+    typicalSprint: '2–6 weeks per launch milestone',
+    capabilities: [
+      'Custom Website Design & Engineering',
+      'High-Converting Landing Pages',
+      'E-commerce Websites (Shopify, WooCommerce, Custom)',
+      'Mobile App UI/UX Design',
+      'Cross-Platform & Native Mobile App Development',
+      'UI/UX Audits & Design Systems',
+      'Core Web Vitals & Technical SEO Readiness',
+    ],
+  },
+  {
+    id: 'marketing',
+    name: 'Performance Marketing, Meta/Google Ads, SEO, GEO & SMM',
+    chipName: 'Digital Marketing',
+    shortTag: 'PERFORMANCE ADS, SEO, GEO & SMM',
+    summaryAnswer:
+      'We run full-funnel acquisition uniting Meta Ads, Google Ads, social media marketing (SMM), local & Pan-India SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) with server-side conversion tracking.',
+    idealFor: 'Lead-gen businesses, D2C brands, education, healthcare & SaaS teams scaling nationwide',
+    typicalSprint: 'Weekly optimization & monthly growth sprints',
+    capabilities: [
+      'Meta Ads (Facebook & Instagram Prospecting + Retargeting)',
+      'Google Ads (Search, Performance Max, Display & YouTube)',
+      'Technical, On-Page & Pan-India Local SEO',
+      'GEO (Generative Engine Optimization) & AIO Entity Setup',
+      'AEO (Featured Snippets & Answer-Ready Architecture)',
+      'Social Media Marketing (SMM) & Content Calendars',
+      'Search Experience Optimization (SXO) & CRO',
+    ],
+  },
+  {
+    id: 'branding',
+    name: 'Branding, Graphic, Logo, Packaging & Merch Design',
+    chipName: 'Branding & Design',
+    shortTag: 'BRANDING, PACKAGING & MERCH',
+    summaryAnswer:
+      'Our Lucknow design studio crafts distinctive brand identities, memorable logos, print-ready D2C packaging, custom apparel and merchandise graphics, and cohesive social media visual kits.',
+    idealFor: 'Consumer D2C labels, FMCG, tech startups & rebranding founders across India',
+    typicalSprint: '2–4 weeks for identity + packaging systems',
+    capabilities: [
+      'Brand Strategy & Naming Architecture',
+      'Logo Design & Responsive Mark Systems',
+      'Graphic Design (Digital & Print Collateral)',
+      'Retail & D2C Packaging Design (Dielines & 3D Mockups)',
+      'Custom Merch & Apparel Design',
+      'Brand Books & Investor Pitch Decks',
+    ],
+  },
+  {
+    id: 'video',
+    name: 'Video Editing, Reels, Shorts, Motion Graphics & Product Videos',
+    chipName: 'Content & Video Editing',
+    shortTag: 'REELS, SHORTS, MOTION & PROMOS',
+    summaryAnswer:
+      'From hook-driven Instagram Reels and YouTube Shorts to crisp UI motion graphics, brand promotional films, and studio product showcase videos, Web Cosmos edits video assets built to convert.',
+    idealFor: 'Founders, D2C product launches, SaaS walkthroughs & paid social ad accounts',
+    typicalSprint: '48–72 hr Reel/Short turnaround; 1–2 wks for flagship films',
+    capabilities: [
+      'Instagram Reels & YouTube Shorts Editing',
+      'Promotional Brand & Launch Videos',
+      'E-commerce & D2C Product Showcase Videos',
+      '2D/3D Motion Graphics & Kinetic Typography',
+      'SaaS Product Walkthrough & UI Motion Demos',
+      'Performance Video Ad Hooks & Variations',
+    ],
+  },
+];
+
+export const AGENCY_FAQS: AgencyFaqItem[] = [
+  {
+    id: 'lucknow-pan-india',
+    topic: 'LOCATION & COVERAGE',
+    question:
+      'Where is Web Cosmos located, and do you work with clients outside Lucknow?',
+    answer:
+      'Web Cosmos is headquartered in Vrindavan Colony, Lucknow, Uttar Pradesh (226002), and serves clients across all of India—including Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Ahmedabad, Jaipur, Chandigarh, Kolkata, and Chennai—alongside global remote teams through async sprints and weekly video reviews.',
+  },
+  {
+    id: 'full-service-scope',
+    topic: 'SERVICES OVERVIEW',
+    question:
+      'What digital services does Web Cosmos provide under one roof?',
+    answer:
+      'Web Cosmos delivers four integrated service pillars: (1) Website & mobile app design and development (custom websites, UI/UX, high-converting landing pages, and e-commerce builds); (2) Branding, logo design, graphic design, packaging design, and merch design; (3) Performance marketing including Meta Ads, Google Ads, SEO, GEO, AEO, SXO, and social media marketing (SMM); and (4) Video editing for Reels, YouTube Shorts, motion graphics, promotional films, and product showcase videos.',
+  },
+  {
+    id: 'seo-aeo-geo-aio-sxo',
+    topic: 'SEARCH & AI VISIBILITY',
+    question:
+      'How do SEO, AEO, GEO, AIO, and SXO work together for Indian brands?',
+    answer:
+      'Traditional SEO ranks your pages on Google Search and Maps; AEO structures concise Q&A and FAQ schema for Featured Snippets and People Also Ask; GEO and AIO optimize entity authority, schema.org graphs, and llms.txt files so AI assistants like ChatGPT, Perplexity, and Gemini cite your brand accurately; and SXO aligns page speed, messaging, and UX so organic visitors convert into qualified leads.',
+  },
+  {
+    id: 'landing-ecommerce',
+    topic: 'WEB & E-COMMERCE',
+    question:
+      'Do you build custom e-commerce websites and high-converting landing pages for Pan-India D2C brands?',
+    answer:
+      'Yes. We design and engineer mobile-first e-commerce storefronts (Shopify, WooCommerce, and custom React/Next.js stacks) and dedicated campaign landing pages wired to UPI/payment gateways, analytics pixels, fast CDN caching, and checkout conversion tracking.',
+  },
+  {
+    id: 'branding-packaging-merch',
+    topic: 'BRANDING & PACKAGING',
+    question:
+      'Can Web Cosmos handle logo design, retail packaging, and merchandise design together?',
+    answer:
+      'Yes. Our branding team creates cohesive brand guidelines, scalable logo marks, print-ready packaging dielines with realistic mockups, and custom merchandise graphics (apparel, kits, labels, and promotional print) so online visuals and physical unboxing feel unified.',
+  },
+  {
+    id: 'performance-ads',
+    topic: 'PERFORMANCE MARKETING',
+    question:
+      'How do you manage Meta Ads, Google Ads, and Social Media Marketing (SMM) for Pan-India campaigns?',
+    answer:
+      'We pair audience research and city- or Pan-India geo-targeting with clean conversion tracking across Meta Ads (Facebook and Instagram) and Google Ads (Search, Performance Max, Shopping, and YouTube). Creative variations, landing pages, and SMM content calendars are iterated weekly based on qualified lead cost and ROAS.',
+  },
+  {
+    id: 'video-reels-motion',
+    topic: 'VIDEO & MOTION',
+    question:
+      'What video editing and motion graphics formats can I book with Web Cosmos?',
+    answer:
+      'You can book vertical Instagram Reels and YouTube Shorts with pacing and kinetic captions, promotional brand commercials, crisp e-commerce product showcase videos, and UI motion graphics or explainer animations for websites, social ads, and launch campaigns.',
+  },
+  {
+    id: 'timeline-onboarding',
+    topic: 'PROCESS & SLA',
+    question:
+      'How quickly can a project start, and what does onboarding look like?',
+    answer:
+      'Submit a brief via our contact form or WhatsApp and a senior partner responds within 24 hours (Mon–Fri) with a clear scope, sprint timeline, and milestone plan. Landing pages and packaging sprints typically kick off within 3 business days under NDA on request.',
   },
 ];
 

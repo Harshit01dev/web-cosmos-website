@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -89,11 +90,13 @@ export function App({ initialPath, initialViews }: AppProps = {}) {
     useState<ProjectCaseStudy[]>(PROJECTS);
   const [blogArticles, setBlogArticles] =
     useState<BlogArticle[]>(BLOG_ARTICLES);
-  const [blogSearchQuery, setBlogSearchQuery] = useState('');
+  const [blogSearchQuery, setBlogSearchQuery] = useState<string>(
+    initial.searchQueryParam ?? ''
+  );
   const [readingProgress, setReadingProgress] = useState(24);
-  const [selectedServices, setSelectedServices] = useState<ServiceChipName[]>([
-    'Website & App Dev',
-  ]);
+  const [selectedServices, setSelectedServices] = useState<ServiceChipName[]>(
+    initial.serviceParam ? [initial.serviceParam] : []
+  );
   const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(
     null
   );
@@ -179,6 +182,14 @@ export function App({ initialPath, initialViews }: AppProps = {}) {
     setActivePage(parsed.page);
     setSourceParam(parsed.sourceParam);
     setPendingWorkSlug(parsed.workSlug ?? null);
+    if (parsed.searchQueryParam !== null) {
+      setBlogSearchQuery(parsed.searchQueryParam);
+    }
+    if (parsed.serviceParam) {
+      setSelectedServices((prev) =>
+        prev.includes(parsed.serviceParam!) ? prev : [...prev, parsed.serviceParam!]
+      );
+    }
     if (parsed.page === 'blog-category') {
       setArchiveCategory(parsed.category);
     } else if (parsed.page === 'blog-post') {
@@ -252,6 +263,10 @@ export function App({ initialPath, initialViews }: AppProps = {}) {
     [navigateToPath]
   );
 
+  const navigateToServices = useCallback(() => {
+    navigateToPath('/services');
+  }, [navigateToPath]);
+
   const navigateToPortfolio = useCallback(() => {
     navigateToPath('/portfolio');
   }, [navigateToPath]);
@@ -293,6 +308,16 @@ export function App({ initialPath, initialViews }: AppProps = {}) {
     [navigateToHomeSection]
   );
 
+  const handleRequestServiceToContact = useCallback(
+    (service: ServiceChipName) => {
+      setSelectedServices((prev) =>
+        prev.includes(service) ? prev : [...prev, service]
+      );
+      navigateToPath(`/contact?service=${encodeURIComponent(service)}`);
+    },
+    [navigateToPath]
+  );
+
   const handleStartProjectFromBlog = useCallback(() => {
     setSelectedServices((prev) =>
       prev.includes('Digital Marketing') ? prev : [...prev, 'Digital Marketing']
@@ -304,6 +329,7 @@ export function App({ initialPath, initialViews }: AppProps = {}) {
     blogArticles.find((a) => a.slug === activeArticleSlug) ?? blogArticles[0];
 
   const {
+    ServicesPage,
     PortfolioView,
     CaseStudyModal,
     BlogHomeView,
@@ -331,6 +357,7 @@ export function App({ initialPath, initialViews }: AppProps = {}) {
         }}
         onToggleTheme={() => setIsDark((prev) => !prev)}
         onNavigateHomeSection={navigateToHomeSection}
+        onNavigateServices={navigateToServices}
         onNavigatePortfolio={navigateToPortfolio}
         onNavigateBlog={navigateToBlogHome}
         onNavigateBlogArchive={() => navigateToBlogArchive('marketing')}
@@ -340,22 +367,36 @@ export function App({ initialPath, initialViews }: AppProps = {}) {
       <main id="top" className="flex-1">
         {activePage === 'home' && (
           <>
-            <HeroSection onExploreWork={() => navigateToHomeSection('work')} />
+            <HeroSection
+              onExploreWork={() => navigateToHomeSection('work')}
+              onExploreServices={navigateToServices}
+            />
             <WorkSection
               projects={portfolioProjects}
               onSelectProject={(proj) => void openProjectModal(proj)}
               onViewAllPortfolio={navigateToPortfolio}
               onStartSimilarProject={() => navigateToHomeSection('inquiry')}
             />
-            <ServicesSection onIncludeInInquiry={handleIncludeServiceInInquiry} />
+            <ServicesSection
+              onIncludeInInquiry={handleIncludeServiceInInquiry}
+              onExploreAllServices={navigateToServices}
+            />
             <StudioSection />
             <ReviewsSection />
+            <FaqSection onNavigateContact={() => navigateToPath('/contact')} />
             <InquirySection
               selectedServices={selectedServices}
               onToggleService={handleToggleService}
               sourceParam={sourceParam}
             />
           </>
+        )}
+
+        {activePage === 'services' && ServicesPage && (
+          <ServicesPage
+            onNavigate={(path) => navigateToPath(path)}
+            onRequestService={handleRequestServiceToContact}
+          />
         )}
 
         {activePage === 'portfolio' && PortfolioView && (
@@ -431,6 +472,7 @@ export function App({ initialPath, initialViews }: AppProps = {}) {
 
       <Footer
         onNavigateHomeSection={navigateToHomeSection}
+        onNavigateServices={navigateToServices}
         onNavigatePortfolio={navigateToPortfolio}
         onNavigateBlog={navigateToBlogHome}
         onNavigatePath={(path) => navigateToPath(path)}
