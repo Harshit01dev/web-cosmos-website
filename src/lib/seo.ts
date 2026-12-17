@@ -36,6 +36,7 @@ export function getWebSiteSchema() {
     '@id': `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
     name: SITE_NAME,
+    alternateName: ['webcosmos.co.in', 'Web Cosmos Lucknow'],
     description:
       'Lucknow-based full-service digital agency serving Pan-India across websites, mobile apps, UI/UX, branding, packaging, merch, performance marketing, SEO, GEO, and video editing.',
     inLanguage: 'en-IN',

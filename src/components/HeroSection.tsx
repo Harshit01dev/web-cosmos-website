@@ -176,13 +176,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <h1 className="animate-hero-in font-display text-display-lg-mobile md:text-display-md lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance max-w-4xl">
             Shaping Digital Moments That{' '}
-            <span className="sr-only">Innovate, Resonate, Inspire, and Connect</span>
             <span
-              aria-hidden="true"
               className="block text-light-primary dark:text-dark-primary min-h-[1.15em]"
+              aria-label="Innovate, Resonate, Inspire, and Connect"
             >
               <span>{typedWord}</span>
-              <span className="animate-caret inline-block w-[3px] h-[0.78em] ml-1 align-middle bg-light-primary dark:bg-dark-primary rounded-full" />
+              <span
+                aria-hidden="true"
+                className="animate-caret inline-block w-[3px] h-[0.78em] ml-1 align-middle bg-light-primary dark:bg-dark-primary rounded-full"
+              />
             </span>
           </h1>
 

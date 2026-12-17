@@ -185,6 +185,8 @@ export const BLOG_ARTICLES: BlogArticle[] = Object.entries(rawPosts)
       featured: Boolean(data.featured),
       trending: Boolean(data.trending),
       playbookBadge: data.playbookBadge ? String(data.playbookBadge) : undefined,
+      seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
+      seoDescription: data.seoDescription ? String(data.seoDescription) : undefined,
       content,
       headings: extractH2Headings(content),
     };

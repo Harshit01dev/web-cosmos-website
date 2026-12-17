@@ -203,6 +203,31 @@ export function parseLocationPath(fullPath: string): ParsedRoute {
   };
 }
 
+function truncateAtWord(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const slice = text.slice(0, maxLen - 1);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = lastSpace > 18 ? slice.slice(0, lastSpace) : slice;
+  return `${trimmed.replace(/[,:;—–-]+$/, '')}…`;
+}
+
+function buildBlogArticlePageTitle(article: BlogArticle): string {
+  const brandSuffix = ' | Web Cosmos';
+  const maxBaseLen = 60 - brandSuffix.length;
+  if (article.seoTitle) {
+    return article.seoTitle.includes('Web Cosmos')
+      ? truncateAtWord(article.seoTitle, 60)
+      : `${truncateAtWord(article.seoTitle, maxBaseLen)}${brandSuffix}`;
+  }
+  const candidate =
+    article.title.length <= maxBaseLen
+      ? article.title
+      : article.shortTitle && article.shortTitle.length < article.title.length
+      ? article.shortTitle
+      : article.title;
+  return `${truncateAtWord(candidate, maxBaseLen)}${brandSuffix}`;
+}
+
 export function getSeoMetaForPath(
   fullPath: string,
   articles: BlogArticle[] = BLOG_ARTICLES
@@ -210,10 +235,10 @@ export function getSeoMetaForPath(
   const parsed = parseLocationPath(fullPath);
 
   switch (parsed.page) {
-    case 'services':
+    case 'services': {
+      const title = 'Digital Agency Services in Lucknow & India | Web Cosmos';
       return {
-        title:
-          'Services — Web, App, Branding, Packaging, Ads, SEO & Video | Web Cosmos Lucknow',
+        title,
         description:
           'Pan-India digital services from our Lucknow studio: website & mobile app development, UI/UX, landing pages, e-commerce, logo, packaging & merch design, Meta & Google Ads, SEO, GEO, SMM, Reels & motion graphics.',
         path: '/services',
@@ -227,7 +252,7 @@ export function getSeoMetaForPath(
               '@type': 'CollectionPage',
               '@id': `${SITE_URL}/services#webpage`,
               url: `${SITE_URL}/services`,
-              name: 'Web Cosmos Digital Agency Services (Lucknow & Pan-India)',
+              name: title,
               description:
                 'Full-service digital capabilities across web/app development, UI/UX, branding, packaging, merch, performance marketing, SEO, GEO, SMM, and video production.',
               isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -255,10 +280,12 @@ export function getSeoMetaForPath(
           ],
         },
       };
+    }
 
-    case 'portfolio':
+    case 'portfolio': {
+      const title = 'Portfolio & Case Studies | Web Cosmos Lucknow & India';
       return {
-        title: 'Selected Work & Case Studies — Web Cosmos (Lucknow & Pan-India)',
+        title,
         description:
           'Explore Web Cosmos case studies across custom websites, mobile apps, UI/UX, D2C e-commerce, branding, Meta & Google Ads performance marketing, SEO, and launch video production.',
         path: '/portfolio',
@@ -269,7 +296,7 @@ export function getSeoMetaForPath(
             {
               '@type': 'CollectionPage',
               '@id': `${SITE_URL}/portfolio#webpage`,
-              name: 'Web Cosmos Portfolio & Case Studies',
+              name: title,
               url: `${SITE_URL}/portfolio`,
               description:
                 'Client case studies in branding, web & mobile engineering, performance marketing, and video production.',
@@ -283,11 +310,12 @@ export function getSeoMetaForPath(
           ],
         },
       };
+    }
 
-    case 'about':
+    case 'about': {
+      const title = 'About Web Cosmos — Lucknow & Pan-India Digital Agency';
       return {
-        title:
-          'About Web Cosmos — Digital Agency in Lucknow Serving Pan-India',
+        title,
         description:
           'Headquartered in Vrindavan Colony, Lucknow, Web Cosmos unites web & mobile developers, UI/UX & packaging designers, Meta/Google Ads & SEO/GEO strategists, and video editors for clients Pan-India.',
         path: '/about',
@@ -300,7 +328,7 @@ export function getSeoMetaForPath(
               '@type': 'AboutPage',
               '@id': `${SITE_URL}/about#webpage`,
               url: `${SITE_URL}/about`,
-              name: 'About Web Cosmos — Lucknow & Pan-India Digital Agency',
+              name: title,
               isPartOf: { '@id': `${SITE_URL}/#website` },
               mainEntity: { '@id': `${SITE_URL}/#organization` },
             },
@@ -311,11 +339,12 @@ export function getSeoMetaForPath(
           ],
         },
       };
+    }
 
-    case 'contact':
+    case 'contact': {
+      const title = 'Contact Web Cosmos — Lucknow & Pan-India Agency';
       return {
-        title:
-          'Contact Web Cosmos — Hire Lucknow & Pan-India Digital Agency',
+        title,
         description:
           'Book a project consultation with Web Cosmos in Lucknow, India (serving Pan-India). Get a clear scope within 24 hours for websites, apps, branding, packaging, Meta/Google Ads, SEO/GEO, or video editing.',
         path: '/contact',
@@ -327,7 +356,7 @@ export function getSeoMetaForPath(
             {
               '@type': 'ContactPage',
               '@id': `${SITE_URL}/contact#webpage`,
-              name: 'Contact Web Cosmos',
+              name: title,
               url: `${SITE_URL}/contact`,
               isPartOf: { '@id': `${SITE_URL}/#website` },
               mainEntity: { '@id': `${SITE_URL}/#organization` },
@@ -339,6 +368,7 @@ export function getSeoMetaForPath(
           ],
         },
       };
+    }
 
     case 'privacy-policy':
       return {
@@ -412,10 +442,10 @@ export function getSeoMetaForPath(
         },
       };
 
-    case 'blog':
+    case 'blog': {
+      const title = 'Blog — Web, SEO, GEO & Growth Playbooks | Web Cosmos';
       return {
-        title:
-          'Editorial Blog — Web Engineering, SEO, GEO & Growth | Web Cosmos',
+        title,
         description:
           'Actionable playbooks from Web Cosmos (Lucknow & Pan-India) on web & mobile engineering, technical SEO, GEO, Meta & Google Ads attribution, branding systems, and Reels/launch video.',
         path: '/blog',
@@ -426,7 +456,7 @@ export function getSeoMetaForPath(
             {
               '@type': 'Blog',
               '@id': `${SITE_URL}/blog#blog`,
-              name: 'Web Cosmos Editorial Blog',
+              name: title,
               url: `${SITE_URL}/blog`,
               inLanguage: 'en-IN',
               publisher: {
@@ -440,13 +470,18 @@ export function getSeoMetaForPath(
           ],
         },
       };
+    }
 
     case 'blog-category': {
       const cat =
         BLOG_CATEGORIES.find((c) => c.id === parsed.category) ??
         BLOG_CATEGORIES[0];
+      const title =
+        cat.id === 'all'
+          ? 'All Articles & Playbooks — Web Cosmos Blog'
+          : `${cat.label} — Web Cosmos Blog`;
       return {
-        title: `${cat.label} Articles — Web Cosmos Blog`,
+        title,
         description: cat.description,
         path: `/blog/category/${cat.id}`,
         jsonLd: {
@@ -455,7 +490,7 @@ export function getSeoMetaForPath(
             getWebSiteSchema(),
             {
               '@type': 'CollectionPage',
-              name: `${cat.label} — Web Cosmos Blog`,
+              name: title,
               url: `${SITE_URL}/blog/category/${cat.id}`,
               description: cat.description,
               isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -474,9 +509,7 @@ export function getSeoMetaForPath(
       const article =
         articles.find((a) => a.slug === parsed.articleSlug) ?? articles[0];
       return {
-        title: article.seoTitle
-          ? `${article.seoTitle} — Web Cosmos`
-          : `${article.title} — Web Cosmos`,
+        title: buildBlogArticlePageTitle(article),
         description: article.seoDescription || article.excerpt,
         path: `/blog/${article.slug}`,
         ogType: 'article',
@@ -486,10 +519,10 @@ export function getSeoMetaForPath(
     }
 
     case 'home':
-    default:
+    default: {
+      const title = 'Web Cosmos — Digital Agency in Lucknow Serving Pan-India';
       return {
-        title:
-          'Web Cosmos — Digital Agency in Lucknow Serving Pan-India | Web, Branding, Ads & Video',
+        title,
         description:
           'Lucknow-based digital agency serving Pan-India: website & mobile app development, UI/UX, landing pages, e-commerce, branding, logo, packaging & merch design, Meta & Google Ads, SEO, GEO, SMM, and Reels video editing.',
         path: '/',
@@ -503,7 +536,7 @@ export function getSeoMetaForPath(
               '@type': 'WebPage',
               '@id': `${SITE_URL}/#webpage`,
               url: `${SITE_URL}/`,
-              name: 'Web Cosmos — Lucknow & Pan-India Digital Agency',
+              name: title,
               isPartOf: { '@id': `${SITE_URL}/#website` },
               about: { '@id': `${SITE_URL}/#organization` },
               inLanguage: 'en-IN',
@@ -512,5 +545,6 @@ export function getSeoMetaForPath(
           ],
         },
       };
+    }
   }
 }
